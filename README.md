@@ -1,7 +1,6 @@
-[README.md](https://github.com/user-attachments/files/34244664/README.md)
 # Stiftplotter Bambulab X2D by addicted2create
 
-Ein kostenloses Browser-Werkzeug, das SVG-Dateien in G-Code umwandelt, damit ein 3D-Drucker (getestet gedacht für den Bambu Lab X2D) mit einem Stifthalter als Zeichenplotter arbeiten kann.
+Ein kostenloses Browser-Werkzeug, das SVG-Dateien in G-Code umwandelt, damit ein 3D-Drucker (gedacht für den Bambu Lab X2D) mit einem Stifthalter als Zeichenplotter oder mit einem Schleppmesser als Schneideplotter arbeiten kann. Beim Start wählst du den Modus: **Zeichnen** oder **Schneiden**.
 
 Alles läuft lokal in deinem Browser. Es werden keine Dateien hochgeladen und keine Daten gesendet. Die letzten Einstellungen merkt sich der Browser nur auf deinem eigenen Rechner.
 
@@ -42,10 +41,27 @@ Teil 2 starten und **neben dem Drucker bleiben**, Finger am Stopp-Knopf. Beim er
 
 ---
 
+## Modus „Schneiden“ (Schleppmesser)
+
+Im Schneidmodus werden nur die **Konturen** des SVG geschnitten (Löcher inklusive, keine Füllung). Innenkonturen werden zuerst geschnitten, der Außenrand zuletzt. Das Programm gleicht den Versatz der Klinge aus (Bögen an Ecken, Überschnitt bei geschlossenen Formen). Typischer Einsatz: Aufkleber aus Vinylfolie mit Trägerpapier („Kiss-Cut“: Folie ganz, Trägerpapier nicht durchschneiden).
+
+Ablauf wie beim Zeichnen, mit diesen Unterschieden:
+1. Klinge in den Klingenhalter einsetzen (Klinge nur wenig herausstehen lassen) und den Halter am Druckkopf befestigen. Den Halter noch **nicht** für das Homing montiert lassen.
+2. Material plan und rutschfest auf eine **Schneidunterlage oder Opferplatte** legen. Die Bauplatte muss geschützt sein.
+3. Z-Wert („Z Klinge unten“) von oben in kleinen Schritten ermitteln und mit einem **Probeschnitt** auf einem Reststück prüfen. Folie ganz durch, Trägerpapier nicht.
+4. Klingenversatz, Eckenwinkel und Überschnitt bei Bedarf anpassen (Erklärung über das „?“).
+5. Text und Formen in Inkscape in Pfade umwandeln. Linienschriften (Hershey) sind zum Schneiden ungeeignet.
+6. G-Code speichern, Teil 1 (Homing) ohne Klingenhalter starten, dann den Klingenhalter montieren und Teil 2 (Schneiden) starten.
+
+Der Klingenhalter ist starr und gleicht keine Höhenunterschiede aus. Nur plan aufliegendes, dünnes Material schneiden (Folie, Papier).
+
+---
+
 ## Sicherheitshinweise und Warnungen
 
 - **Nie unbeaufsichtigt laufen lassen.** Besonders beim ersten Durchlauf mit einer neuen Konfiguration anwesend bleiben und jederzeit stoppen können.
 - **Kollisionsgefahr:** Falsche Z-Werte, falsche Papier- oder Bettmaße oder ein falsch montierter Halter können dazu führen, dass der Stift, der Halter, die Düse, das Heizbett oder die Bauplatte beschädigt werden. Immer zuerst die Z-Werte vorsichtig von oben ermitteln und prüfen.
+- **Schneiden:** Die Klinge ist scharf, es besteht Schnittverletzungsgefahr beim Ein- und Ausbauen und beim Einstellen. Ein falscher Z-Wert kann die Klinge ins Heizbett oder die Bauplatte treiben. Immer eine Opferunterlage verwenden und Z von oben herantasten. Seitliche Schneidkräfte belasten den Druckkopf, deshalb niedrige Geschwindigkeit und Beschleunigung. Nur dünnes Material schneiden.
 - **Zweite Düse / Anbauteile:** Bei Druckern mit mehreren Düsen oder Werkzeugen darf nichts über Papier oder Stift schleifen.
 - **Düse und Bett bleiben kalt.** Der erzeugte G-Code enthält keine Heizbefehle. Prüfe das trotzdem selbst im G-Code und am Drucker. Bei heißer Düse oder heißem Bett besteht Verbrennungs- und Brandgefahr.
 - **Bewegliche Teile:** Nicht in den Arbeitsbereich greifen, solange der Drucker läuft. Quetsch- und Verletzungsgefahr. Haare, Kleidung und Schmuck fernhalten.
@@ -63,8 +79,8 @@ Teil 2 starten und **neben dem Drucker bleiben**, Finger am Stopp-Knopf. Beim er
 ## Haftungsausschluss (Nutzung auf eigene Gefahr)
 
 1. **Keine Gewähr.** Dieses Programm und alle zugehörigen Inhalte (Software, Anleitung, Hinweise) werden unentgeltlich, „wie besehen“ („as is“) und ohne jede Zusicherung oder Gewährleistung bereitgestellt, weder ausdrücklich noch stillschweigend. Das gilt insbesondere für Richtigkeit, Vollständigkeit, Fehlerfreiheit, Eignung für einen bestimmten Zweck und Verfügbarkeit.
-2. **Nutzung auf eigene Gefahr.** Die Nutzung des Programms, das Erzeugen, Übertragen und Ausführen von G-Code sowie jede Veränderung oder zweckfremde Verwendung eines 3D-Druckers erfolgen ausschließlich auf eigene Gefahr und eigenes Risiko. Du bist allein verantwortlich dafür, den G-Code zu prüfen, deinen Drucker sicher zu betreiben und alle Sicherheitsvorkehrungen zu treffen.
-3. **Haftungsbeschränkung.** Soweit gesetzlich zulässig, ist die Haftung des Autors für Schäden jeder Art ausgeschlossen, die aus der Nutzung oder Nichtnutzbarkeit des Programms oder der Anleitung entstehen. Dazu zählen insbesondere Schäden an Druckern, Zubehör, Stifthalter, Werkstücken oder anderen Sachen, Datenverlust, Folgeschäden, entgangener Gewinn sowie Garantie- und Gewährleistungsverluste gegenüber Dritten.
+2. **Nutzung auf eigene Gefahr.** Die Nutzung des Programms (Zeichnen und Schneiden), das Erzeugen, Übertragen und Ausführen von G-Code sowie jede Veränderung oder zweckfremde Verwendung eines 3D-Druckers erfolgen ausschließlich auf eigene Gefahr und eigenes Risiko. Du bist allein verantwortlich dafür, den G-Code zu prüfen, deinen Drucker sicher zu betreiben und alle Sicherheitsvorkehrungen zu treffen.
+3. **Haftungsbeschränkung.** Soweit gesetzlich zulässig, ist die Haftung des Autors für Schäden jeder Art ausgeschlossen, die aus der Nutzung oder Nichtnutzbarkeit des Programms oder der Anleitung entstehen. Dazu zählen insbesondere Schäden an Druckern, Zubehör, Stifthalter, Klingen und Klingenhalter, Werkstücken oder anderen Sachen, Datenverlust, Folgeschäden, entgangener Gewinn sowie Garantie- und Gewährleistungsverluste gegenüber Dritten.
 4. **Gesetzliche Grenzen.** Dieser Haftungsausschluss gilt nicht, soweit das Gesetz zwingend eine Haftung vorsieht, insbesondere nicht bei Vorsatz, bei grober Fahrlässigkeit, bei der Verletzung von Leben, Körper oder Gesundheit sowie bei zwingender Haftung nach dem Produkthaftungsgesetz. Bei der unentgeltlichen Überlassung gilt im Übrigen der gesetzlich vorgesehene Haftungsmaßstab.
 5. **Keine Beratung.** Die Hinweise sind allgemeine Erfahrungs- und Sicherheitshinweise und keine Fachberatung. Sie ersetzen weder die Bedienungsanleitung und Sicherheitshinweise des Druckerherstellers noch eigene Sorgfalt.
 6. **Keine Verbindung zum Hersteller.** Dies ist ein privates, inoffizielles Hobbyprojekt. Es steht in keiner Verbindung zu Bambu Lab und wird von diesem weder unterstützt noch geprüft. „Bambu Lab“, „X2D“ und weitere Produktnamen sind Marken ihrer jeweiligen Inhaber und werden nur zur Beschreibung der Kompatibilität genannt.
