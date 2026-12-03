@@ -1,0 +1,20 @@
+services:
+  # Stiftplotter FR : page statique, aucune donnée côté serveur (les réglages
+  # restent dans le localStorage du navigateur). Déployé en git stack Dockhand,
+  # exposé par Nginx Proxy Manager (ex. plotter.giffard.ovh -> Bender:8590).
+  stiftplotter:
+    build: .
+    image: stiftplotter-fr:latest
+    container_name: stiftplotter
+    restart: unless-stopped
+    ports:
+      - "${STIFTPLOTTER_PORT:-8590}:8080"
+    # Conteneur durci : système de fichiers en lecture seule, nginx écrit
+    # uniquement son pid et ses fichiers temporaires dans /tmp.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

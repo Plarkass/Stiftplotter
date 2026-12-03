@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stiftplotter Bambulab X2D by addicted2create</title>
-<meta name="description" content="SVG zu G-Code für den Bambu Lab X2D mit Stifthalter. Läuft komplett im Browser, es werden keine Daten hochgeladen.">
+<title>Stiftplotter FR – traceur et découpe SVG pour imprimante 3D</title>
+<meta name="description" content="Conversion SVG vers G-code pour transformer une imprimante 3D en traceur à stylo ou en découpe vinyle. Tout se passe dans le navigateur, aucune donnée n'est envoyée.">
+<meta name="theme-color" content="#2f6fd0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232f6fd0%27/%3E%3Cpath d=%27M7 24 Q12 8 17 16 T26 9%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme: light;
@@ -90,12 +92,14 @@ footer#status { padding: 4px 12px; background: #ececE8; border-top: 1px solid va
 .ctl button{padding:3px 6px;white-space:nowrap}
 .btnrow .help{width:26px;flex:none}
 .modebtn{margin-left:auto;font-weight:600;background:#fff3d6;border:1px solid #d9a400;border-radius:6px;padding:4px 10px;cursor:pointer}
+.machtag{font-weight:600;background:#e8f0fc;border:1px solid #9db8e6;border-radius:6px;padding:4px 10px;font-size:12px}
+.btnrow.tight{margin:0 0 6px}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Stiftplotter Bambulab X2D <span>by addicted2create</span></h1>
-  <p>SVG zu G-Code für den 3D-Drucker. Läuft komplett in deinem Browser, es werden keine Daten hochgeladen.</p>
+  <h1>Stiftplotter <span>par addicted2create · version française Plarkass</span></h1>
+  <p>SVG vers G-code pour imprimante 3D. Tout tourne dans ton navigateur, aucune donnée n'est envoyée.</p>
 </header>
 <main class="app">
   <aside class="col" id="colL"></aside>
@@ -105,10 +109,10 @@ footer#status { padding: 4px 12px; background: #ececE8; border-top: 1px solid va
   </section>
   <aside class="col" id="colR"></aside>
 </main>
-<footer id="status">Bereit. Zuerst eine SVG-Datei laden.</footer>
+<footer id="status" role="status" aria-live="polite">Prêt. Commence par charger un fichier SVG.</footer>
 <input type="file" id="fileIn" accept=".svg,image/svg+xml" hidden>
 
-<script type="application/json" id="texts">{"tips": {"svg": "Das Design wird immer als SVG-Datei geladen (Vektorgrafik).\n\nVerwendet werden Pfade, Rechtecke, Kreise, Ellipsen, Linien, Polygone und Polylinien.\n• Formen mit schwarzer oder grauer Füllung werden umrandet und (wenn gewünscht) schraffiert.\n• Formen mit sichtbarem Strich (stroke) werden als Linie gezeichnet. Die Strichbreite spielt keine Rolle, gezeichnet wird die Mittellinie.\n• Weiß gefüllte Formen gelten als Aussparung (z. B. weiße Details auf schwarzer Fläche) und werden nicht gezeichnet.\n• Text vorher in Pfade umwandeln (Inkscape: Pfad > Objekt in Pfad). Dann wird er aber als Umriss gezeichnet (zwei Linien je Strich).\n\nTEXT ALS EINFACHE LINIE: In Inkscape mit der Erweiterung \"Hershey Text\" erzeugen (Schritt-für-Schritt-Anleitung unter \"Anleitung …\" und in der LIESMICH.txt), als SVG speichern und hier laden.\n\nTipp: Du kannst die SVG-Datei auch einfach in das Fenster ziehen.", "thick": "Macht das Design dicker oder dünner. 0 = unverändert.\n\nGefüllte Formen (z. B. Buchstaben, die als Pfad vorliegen, oder Flächen): Die Kontur wird um diesen Betrag nach außen (positiver Wert, Form wird dicker) oder nach innen (negativer Wert, Form wird dünner) verschoben. Weiße Aussparungen verhalten sich umgekehrt. Bei Schraffur wächst oder schrumpft auch die schraffierte Fläche.\n\nReine Linien ohne Füllung (Strichlinien): Bei positivem Wert zeichnet der Stift zusätzliche Linien im Abstand von 0,35 mm links und rechts neben der Linie. Der Strich wird so insgesamt etwa doppelt so breit wie der Wert. Negative Werte haben hier keine Wirkung (dünner als der Stift geht nicht).\n\nTipp: Kleine Werte wählen (z. B. 0,1 bis 0,3 mm). Bei dünnen Formen und negativen Werten kann die Form zusammenfallen oder sich überschneiden; das Ergebnis immer in der Vorschau prüfen.\n\nDie Änderung gilt in Millimetern auf dem Papier, unabhängig von der Breite.", "bed": "Größe des Druckbetts in mm (X und Y). Die Vorschau und die Begrenzung der G-Code-Koordinaten richten sich danach.\n\nBitte mit den echten Maßen deines Druckers prüfen. Voreinstellung: 256 × 256 mm.", "paper": "Breite und Höhe deines Papiers in mm. Die Auswahl darüber setzt Standardformate.\n\nDas Papier muss komplett auf das Druckbett passen. Ein A4-Blatt (210 × 297 mm) ist für ein 256-mm-Bett zu groß.", "corner": "Bett-Koordinate der linken unteren Papierecke in mm (X, Y). Ursprung (0/0) ist die linke vordere Ecke des Druckbetts.\n\nDas Papier muss vollständig auf dem Bett liegen. Die Position der Papierecke vorher an einem Probestrich prüfen.", "margin": "Freier Rand ringsum zwischen Papierkante und Zeichnung in mm (graue gestrichelte Linie in der Vorschau). Verhindert, dass der Stift über die Papierkante hinaus fährt.", "width": "Breite des Designs auf dem Papier in mm. Die Höhe ergibt sich aus dem Seitenverhältnis der SVG.\n\n\"Einpassen\" wählt die größtmögliche Breite innerhalb des Papiers (abzüglich Rand), \"Zentrieren\" setzt beide Versätze auf 0.", "rot": "Dreht das Design um seine Mitte in Grad. Positive Werte drehen im Uhrzeigersinn (Blick von oben aufs Papier).\n\nMit den Knöpfen in 90°-Schritten, z. B. für ein Querformat-Design auf Hochformat-Papier.", "off": "Verschiebt das Design gegenüber der Papiermitte in mm. Waagerecht positiv = nach rechts, senkrecht positiv = nach oben.\n\nDas Design kann auch direkt in der Vorschau mit der Maus verschoben werden.", "mirror": "Spiegelt das Design waagerecht (links und rechts vertauscht). Nützlich z. B. für Durchzeichnen auf der Papierrückseite.", "clip": "Schneidet alle Linien, die über den Papierrand (inklusive Rand-Einstellung) hinausragen, ab, so dass der Stift nie neben das Papier fährt.\n\nIst die Option aus, warnt das Programm vor dem Speichern, falls etwas außerhalb des Papiers liegt.", "outline": "Zeichnet die Umrisse der gefüllten (schwarzen/grauen) Formen mit dem Stift nach.\n\nAusschalten, wenn nur die Schraffur gewünscht ist.", "stroke": "Zeichnet die Strichlinien (stroke) des SVG als Linien. Die Strichbreite wird nicht berücksichtigt, es wird die Mittellinie gezeichnet.", "hatch": "Füllt schwarze und graue Flächen mit parallelen Linien (Schraffur). Je dunkler die Fläche, desto dichter (nur mit \"Grautöne\" an).\n\nWeiß gefüllte Formen sparen die Schraffur aus. Ohne diese Option werden nur Umrisse und Linien gezeichnet.", "spacing": "Abstand zwischen zwei Schraffurlinien (bzw. zwei Konturlinien bei Konturfüllung) in mm. Kleiner = dichter und dunkler, aber deutlich längere Zeichendauer.\n\nBei Konturfüllung etwa die Stiftbreite wählen (0,3 bis 0,4 mm), damit die Fläche vollflächig gefüllt ist.\n\nSinnvoll ist etwa das 2- bis 3-fache der Strichbreite (Fineliner 0,3 bis 0,5 mm: 0,8 bis 1,5 mm; Bleistift: 0,6 bis 1,2 mm).", "angle": "Richtung der Schraffur in Grad relativ zum Papier (0° = waagerecht, 90° = senkrecht). Unabhängig von der Drehung des Designs.", "cross": "Zeichnet die dunkelsten Flächen zusätzlich in einer zweiten Richtung (+90°). So entsteht eine Kreuzschraffur und die Fläche wird dunkler.", "inset": "Lässt die Schraffurlinien um diesen Wert (mm) vor dem Rand der Fläche enden. So ragt der Strich der Schraffur nicht über die Umrisslinie hinaus. Etwa die halbe Strichbreite ist ein guter Wert. 0 = bis zum Rand.", "grey": "Bildet Grautöne der Füllung durch den Linienabstand ab: Dunkle Flächen werden voll schraffiert, hellere Grautöne mit jeder 2., 3. oder 4. Linie.\n\nOhne diese Option werden alle nicht weißen Füllungen gleich dicht schraffiert. Sehr helle Grautöne werden nur schwach schraffiert.", "simp": "Glättet und vereinfacht die Konturlinien. Ein höherer Wert (z. B. 0,2 mm) ergibt weniger Punkte und eine ruhigere, schnellere Zeichnung, verliert aber feine Details. Für höchste Qualität 0,03 bis 0,1 mm. 0 = aus.", "minlen": "Linien, die kürzer als dieser Wert sind, werden weggelassen. So verschwinden Punkte und Rauschen, die den Stift nur unnötig auf- und abfahren lassen.", "profile": "Setzt Zeichen-Geschwindigkeit, Beschleunigung und Absetz-Tempo auf qualitätsorientierte Startwerte.\n\nFineliner: 20 mm/s, 800 mm/s².\nBleistift: noch langsamer (15 mm/s, 500 mm/s²), damit die Mine nicht bricht oder ruckt.\n\nSobald du einen der drei Werte änderst, springt die Auswahl auf \"Eigene Werte\".", "zup": "Z-Höhe, bei der der Stift sicher über dem Papier schwebt (Fahrhöhe). Empfehlung: Berührungshöhe + 3 bis 5 mm.\n\nGrößer = sicherer, aber jede Linie dauert etwas länger.", "zdown": "WICHTIGSTER WERT!\n\nZ-Höhe, bei der der Stift schreibt. Beim Bambu-Drucker ist Z = 0 die Position, bei der die Düse das Bett berührt. Ragt der Stift z. B. 3 mm heraus, ist die Berührungshöhe etwa 3,1 mm.\n\nSo findest du sie: Drucker referenzieren (Home), Papier auflegen, Kopf über die Papiermitte fahren, Z in 1-mm- und zuletzt 0,1-mm-Schritten absenken, bis die Stiftspitze das Papier gerade berührt. Diesen Wert trägst du ein (bei federndem Halter 0,3 bis 0,5 mm weniger für leichten Druck).\n\nImmer von oben herantasten und vorher mit einem Probestrich prüfen. Zu tief drückt den Stift gegen das Bett!", "fdraw": "Geschwindigkeit beim Zeichnen in mm/min (1200 = 20 mm/s). Langsamer = sauberere Linien, weniger Vibration.\n\nFür höchste Qualität: Fineliner 900 bis 1500, Bleistift 600 bis 1000. Bei Wellen in Kreisen oder an Ecken weiter senken.", "accel": "Beschleunigung in mm/s² (wird als M204 S… an den Drucker gesendet). Bambu-Drucker beschleunigen standardmäßig sehr stark, das lässt Linien an Ecken und Kurven nachschwingen.\n\nNiedrig (500 bis 1000) = ruhige, saubere Linien. 0 = nicht senden.\n\nDer Drucker kann den Wert je nach Geschwindigkeitsprofil (Silent/Standard/Sport) begrenzen oder ersetzen.", "ftravel": "Geschwindigkeit der Leerfahrten mit angehobenem Stift in mm/min (6000 = 100 mm/s). Hier kann schneller gefahren werden. Bei starkem Rütteln des Papiers oder Druckkopfs auf 4000 senken.", "fz": "Geschwindigkeit der Auf- und Abwärtsbewegung des Stifts in mm/min. Gilt fürs Anheben und für den schnellen Teil des Absenkens. Der letzte Millimeter vor dem Papier läuft mit \"Absetzen langsam\".", "fland": "Geschwindigkeit der letzten 1 mm Absenkbewegung vor dem Papier in mm/min. Ein langsames Aufsetzen verhindert Tintenklekse (Fineliner), abgebrochene Minen (Bleistift) und Aufschlagspuren am Strichanfang.", "home": "Fügt am Anfang G28 (Referenzfahrt) ein, damit der Drucker seine Position kennt.\n\nDer Stifthalter darf beim Homing noch NICHT montiert sein. Dafür gibt es die Option \"Zwei Dateien\": Teil 1 macht nur das Homing, Teil 2 zeichnet.", "style": "Nur Außenlinie: Es werden nur die Umrisse der Formen und die Strichlinien des SVG gezeichnet.\n\nSchraffiert: Zusätzlich werden schwarze und graue Flächen mit parallelen Linien gefüllt (Außenlinie bleibt erhalten). Weiß gefüllte Formen sparen die Schraffur aus. Graue Füllungen werden heller (lockerer) schraffiert.\n\nKonturfüllung (folgt dem Rand): Die Fläche wird nicht schraffiert, sondern mit Linien gefüllt, die der Kontur folgen. Die Außenlinie wird Schritt für Schritt nach innen versetzt (wie die Ringe eines Baumstamms), bis die Fläche voll ist. Das ist bei Buchstaben und schmalen Flächen deutlich schneller als Schraffur, weil der Stift selten abgesetzt wird, und sieht sauberer aus. Der Linienabstand sollte etwa der Stiftbreite entsprechen (0,3 bis 0,4 mm für vollflächiges Ausmalen). Winkel und Kreuzschraffur gelten hier nicht. Weiße Lücken, die zwischen den Ringen übrig bleiben (in schmalen Strichen, an Strichenden und Verbindungen), schließt das Programm automatisch mit Mittellinien und kurzen Linien. Dabei fährt der Stift nur dort über bereits gemalte Stellen, wo es nötig ist. Voraussetzung: Der Linienabstand ist etwa so groß wie die Stiftbreite.", "pause": "Der Stifthalter darf beim Homing nicht montiert sein. Deshalb werden zwei Dateien erzeugt:\n\nTeil 1 (_Teil1_Homing.gcode) macht nur das Homing. Danach fährt das Bett 50 mm weiter nach unten (Z unten + 50 mm), damit du Platz für den Stifthalter hast. Der Kopf bleibt in XY stehen, dann endet der Job.\nDann bringst du in Ruhe den Stifthalter an.\nTeil 2 (_Teil2_Zeichnen.gcode) startest du selbst, wenn du bereit bist. Er enthält kein Homing, fährt zuerst Z auf \"Stift oben\" und beginnt erst dann mit der Bewegung in XY.\n\nSo bestimmst du selbst, wie lange die Pause dauert, und der Kopf fährt nicht zum Auswurfschacht (anders als bei einer Pause mit M400 U1). Wichtig: Den Drucker zwischen Teil 1 und Teil 2 nicht ausschalten und die Motoren nicht lösen, sonst ist die Position weg.", "sim": "Spielt das Zeichnen als Animation ab, in der Reihenfolge und mit den Geschwindigkeiten aus den Einstellungen. Ein roter Ring zeigt den Kopf: gefüllt = Stift unten, leer = Leerfahrt. Gezeichnet wird in der Farbe der Linie.\n\nSimulation starten / Pause / Weiter: Abspielen anhalten und fortsetzen. Mit dem Schieberegler springst du an eine beliebige Stelle. Tempo: Die Simulation läuft schneller als in echt (z. B. 60× = eine Minute Zeichnen in einer Sekunde). Ende: zurück zur normalen Ansicht mit dem fertigen Bild.\n\nSo erkennst du Umwege, unnötige Leerfahrten und die Reihenfolge der Linien, bevor du den Drucker startest. Ändert sich eine Einstellung, wird neu berechnet und die Simulation beginnt wieder von vorn. Die Zeit ist eine Schätzung wie die Dauer im Infofeld; der echte Drucker kann etwas langsamer sein.", "knife": "Klingenversatz: Abstand zwischen der Drehachse des Klingenhalters und der Klingenspitze. Die Spitze läuft der Achse (dem Druckkopf) hinterher. Typisch sind 0,25 bis 0,6 mm, bei Klingen mit größerem Winkel (z. B. 60°) meist mehr. Den genauen Wert findest du beim Händler oder Hersteller der Klinge, oder du misst ihn.\n\nZu klein: Ecken werden abgerundet. Zu groß: Ecken schießen über. Mit einem Probeschnitt (kleines Quadrat) überprüfen und in kleinen Schritten anpassen.", "cornerang": "Eckenwinkel: Ab diesem Richtungswechsel fährt der Kopf an der Ecke einen kleinen Bogen um die Ecke herum, damit sich die Klinge dreht und die Ecke sauber wird. Kleinere Winkel (Kurven) werden ohne Bogen gefahren.\n\nStandard 25°.", "overcut": "Überschnitt: Geschlossene Konturen werden an einer geraden Kante gestartet und laufen am Ende ein Stück über den Startpunkt hinaus. So wird die Kontur sicher ganz durchgeschnitten und es bleibt kein Steg stehen. Üblich sind 0,5 bis 2 mm.\n\nKonturen starten nie in einer Ecke, sondern in der Mitte ihrer längsten Kante.", "zup_cut": "Höhe der Klinge beim Verfahren (abgehoben). Die Klingenspitze muss dabei deutlich über dem Material sein, normalerweise 3 bis 5 mm über „Z Klinge unten“.\n\nAchtung: Zu niedrig, und die Klinge schleift beim Verfahren über das Material.", "zdown_cut": "Höhe des Klingenhalters beim Schneiden. Sie bestimmt die Schnitttiefe: Die Folie soll ganz durchgeschnitten werden, das Trägerpapier darunter nicht (Anschneiden, „Kiss-Cut“).\n\nVon oben in Schritten von 0,05 mm herantasten und mit einem kleinen Probeschnitt prüfen. Zu tief: Die Klinge schneidet das Trägerpapier durch, dringt in die Unterlage ein oder beschädigt die Bauplatte.\n\nDer starre Klingenhalter gleicht keine Höhenunterschiede aus. Das Material muss plan aufliegen.", "profile_cut": "Startwerte für Geschwindigkeit, Beschleunigung und langsames Absetzen der Klinge.\n\nVinylfolie: 25 mm/s, 500 mm/s². Papier / dünne Folie: 20 mm/s, 400 mm/s². Das Absetzen erfolgt besonders langsam, damit die Klinge nicht ins Material springt.\n\nDas sind nur Startwerte. Langsamer schneidet in der Regel sauberer. Zuerst einen kleinen Probeschnitt machen. Sobald du einen der Werte änderst, springt die Auswahl auf „Eigene Werte“.", "fdraw_cut": "Geschwindigkeit beim Schneiden in mm/min (1500 mm/min = 25 mm/s). Zu schnell: Die Klinge schwingt, Ecken und Kurven werden ungenau, das Material kann verrutschen. Im Zweifel langsamer."}, "guide": "ANLEITUNG - STIFTPLOTTER\n========================\n\nNeben fast jedem Wert gibt es ein kleines \"?\" mit einer Erklärung.\n\n1. HARDWARE VORBEREITEN\n- Stift am Druckkopf befestigen, am besten mit einem Halter, der den Stift in Z-Richtung federnd führt (besonders wichtig beim Bleistift).\n- Die Stiftspitze muss einige Millimeter tiefer sitzen als die Düsenspitze.\n- Papier mit Kreppband oder Magneten fixieren. Es muss flach liegen und darf nicht rutschen.\n- Düse und Bett bleiben kalt, der G-Code enthält keine Heizbefehle.\n\n2. Z-HÖHE FINDEN\n- Beim Bambu-Drucker ist Z = 0 die Position, bei der die Düse das Bett berührt. Ragt der Stift z. B. 3 mm heraus, berührt er das Papier bei etwa Z = 3,1 mm (3 mm + ca. 0,1 mm Papier).\n- Drucker referenzieren (Home), Papier auflegen, Kopf über die Papiermitte fahren.\n- Z in 1-mm-Schritten absenken, zuletzt in 0,1-mm-Schritten, bis die Stiftspitze das Papier gerade berührt. Diesen Wert notieren.\n- \"Z Stift unten\" = Berührungshöhe (bei federndem Halter 0,3 bis 0,5 mm weniger für leichten Druck).\n- \"Z Stift oben\" = Berührungshöhe + 3 bis 5 mm.\n- Immer von oben nach unten annähern, nie zu tief fahren.\n\n3. EINSTELLUNGEN PRÜFEN\n- Bett- und Papiergröße sowie die Position der linken unteren Papierecke eintragen.\n- Stiftprofil wählen (Fineliner oder Bleistift).\n- Zum Prüfen zuerst ein kleines, einfaches SVG zeichnen (z. B. ein Quadrat und einen Kreis).\n- Zeichnet der Stift nicht: \"Z Stift unten\" in 0,2-mm-Schritten verringern. Drückt oder kratzt er: erhöhen.\n- Wellen an Ecken und Kreisen bedeuten Vibration: Zeichen-Geschwindigkeit und Beschleunigung weiter senken.\n- Liegt die Zeichnung nicht an der erwarteten Stelle, die Papier-Ecke (X, Y) korrigieren.\n\n4. DESIGN LADEN UND PLATZIEREN\n- \"SVG laden …\" (oder Datei ins Fenster ziehen). Das Design wird automatisch aufs Papier eingepasst.\n- Breite, Drehung, Versatz und Spiegeln einstellen. In der Vorschau kann das Design mit der Maus verschoben werden. Die blaue gestrichelte Linie zeigt den Rahmen des Designs.\n- Zeichenart wählen: nur Außenlinie, schraffiert (Winkel, Linienabstand, Kreuzschraffur) oder Konturfüllung (Linien folgen dem Rand nach innen, Linienabstand etwa Stiftbreite; für Text meist die beste Wahl).\n- \"Dicke ändern\": macht gefüllte Formen dicker oder dünner (Kontur nach außen/innen), und Strichlinien dicker (Zusatzlinien neben der Linie).\n\nTEXT ALS EINFACHE LINIE (INKSCAPE)\nNormale Schriften werden als Umriss gezeichnet (zwei Linien je Strich). Für eine einzige Linie je Strich braucht man Linienschriften. Die bringt Inkscape ab Version 1.0 mit:\n1. In Inkscape mit dem Textwerkzeug (T) auf die Fläche klicken und den Text tippen. Schrift und Größe sind egal, die Größe stellst du hier über \"Breite\" ein.\n2. Mit dem Auswahlwerkzeug (Pfeil) auf den Text klicken, damit er ausgewählt ist.\n3. Menü Erweiterungen > Text > Hershey Text … öffnen.\n4. Im Dialog eine Linienschrift wählen (z. B. eine einfache Sans-Schrift mit \"1-stroke\" oder eine Schreibschrift). Live-Vorschau einschalten, wenn vorhanden, dann Anwenden und Schließen.\n5. Den ursprünglichen Text löschen, falls er noch da ist. Es bleibt nur die Linienschrift.\n6. Datei > Speichern unter … als SVG speichern (Inkscape-SVG oder Reines SVG).\n7. Hier \"SVG laden …\". Der Zeichenstil ist bei Linienschrift egal.\n\nSIMULATION\n- Unter der Vorschau: \"Simulation starten\" spielt das Zeichnen ab (Tempo wählbar, Schieberegler zum Springen). Ein roter Ring zeigt den Kopf. \"Ende\" zeigt wieder das fertige Bild.\n\n5. G-CODE SPEICHERN UND DRUCKEN\n- Die beiden Z-Höhen stehen direkt über dem Speichern-Knopf. Nach dem Klick auf \"G-Code speichern …\" fragt das Programm noch einmal ausdrücklich, ob \"Z Stift oben\" und \"Z Stift unten\" stimmen. Erst nach \"Ja\" geht es weiter.\n- Danach die Datei auf den Drucker bringen.\n- Mit \"Zwei Dateien\" erhältst du Teil 1 (nur Homing) und Teil 2 (Zeichnen). Teil 1 starten, danach den Stifthalter anbringen, dann Teil 2 starten, sobald du bereit bist.\n- Beim ersten echten Lauf neben dem Drucker bleiben, Finger am Stopp-Knopf.\n\nACHTUNG\n- Der Stifthalter darf beim Homing (G28) noch nicht montiert sein. Darum Teil 1 (nur Homing) zuerst starten, dann den Halter anbringen und Teil 2 starten. Ob der X2D zwischen den Jobs die Position behält, ist nicht getestet.\n- Bei Druckern mit zwei Düsen darf die nicht benutzte Düse nicht über Papier oder Stift schleifen.\n- Ob dein Drucker eine rohe .gcode-Datei annimmt, ist nicht sicher. Falls die Datei abgelehnt wird, ist eine .gcode.3mf aus Bambu Studio nötig.\n- Stelle am Drucker ein ruhiges Geschwindigkeitsprofil (Silent oder Standard) ein. Ein höheres Profil kann die Werte aus dem G-Code überschreiben.\n", "guideCut": "ANLEITUNG SCHNEIDEN (SCHLEPPMESSER)\n==================================\n\nIm Schneidmodus werden nur die Konturen des SVG geschnitten (keine Füllung, keine Schraffur). Löcher, z. B. in Buchstaben wie O oder A, werden mit geschnitten. Innenkonturen kommen zuerst dran, der Außenrand zuletzt, damit das Teil möglichst lange Halt hat.\n\nNeben fast jedem Wert gibt es ein kleines \"?\" mit einer Erklärung.\n\n1. HARDWARE VORBEREITEN\n- Klinge in den Klingenhalter einsetzen. Die Klinge soll nur wenig herausragen, bei dünner Folie nur etwas mehr als die Foliendicke (Rändelkappe am Halter, Herstellerhinweise beachten).\n- Klingenhalter am Druckkopf befestigen. Er muss fest sitzen und darf nicht wackeln.\n- Material (z. B. Aufkleberfolie auf Trägerpapier) flach und rutschfest auf eine Schneidunterlage oder Opferplatte legen und mit Kreppband fixieren. Die Bauplatte muss geschützt sein.\n- Düse und Bett bleiben kalt, der G-Code enthält keine Heizbefehle.\n- Vorsicht, die Klinge ist scharf. Beim Einbauen und Einstellen nicht an die Spitze fassen.\n\n2. Z-HÖHE FINDEN\n- Beim Bambu-Drucker ist Z = 0 die Position, bei der die Düse das Bett berührt. Die Klingenspitze liegt je nach Halter einige Millimeter darunter.\n- Drucker referenzieren (Home), Material auflegen, Kopf über das Material fahren.\n- Von oben in 1-mm-Schritten, zuletzt in 0,05-mm-Schritten, absenken, bis die Klinge das Material gerade berührt. Nie zu tief fahren.\n- \"Z Klinge unten\" = Höhe, bei der die Folie ganz durchgeschnitten wird, das Trägerpapier aber nicht (Anschneiden). Das findest du nur durch Probeschnitte.\n- \"Z Klinge oben\" = Berührungshöhe + 3 bis 5 mm.\n\n3. PROBESCHNITT\n- Zuerst ein kleines Quadrat (z. B. 20 x 20 mm) und einen kleinen Kreis schneiden, am besten auf einem Reststück.\n- Folie nicht durch: Z in 0,05-mm-Schritten verringern. Trägerpapier durchgeschnitten oder tief eingeschnitten: Z erhöhen.\n- Ecken abgerundet oder überstehend: Klingenversatz anpassen (Abstand von der Drehachse zur Klingenspitze, typisch 0,25 bis 0,6 mm).\n- Kontur nicht ganz geschlossen: Überschnitt erhöhen.\n- Material verrutscht oder Klinge schwingt: Geschwindigkeit und Beschleunigung senken.\n\n4. DESIGN LADEN UND PLATZIEREN\n- \"SVG laden …\" (oder Datei ins Fenster ziehen). Das Design wird automatisch aufs Material eingepasst.\n- Text und Formen vorher in Inkscape in Pfade umwandeln (Pfad > Objekt in Pfad). Linienschriften (Hershey) sind zum Schneiden ungeeignet, weil sie nur Linien ohne Umriss sind.\n- Nur Formen mit Kontur bzw. dunkler Füllung werden geschnitten. Helle oder weiße Formen (z. B. ein weißer Stern auf einer schwarzen Scheibe) gelten als Aussparung und werden NICHT geschnitten. Soll dort ein Loch entstehen, in Inkscape ein echtes Loch erzeugen (Pfad > Differenz).\n- Breite, Drehung, Versatz und Spiegeln einstellen. In der Vorschau kann das Design mit der Maus verschoben werden. Die Simulation zeigt den Weg des Kopfes. Die kleinen Bögen an Ecken und der Überschnitt sind gewollt.\n- Papiergröße und -position stehen für das Materialstück (Aufkleberbogen). Der Rand begrenzt den Schneidbereich.\n\n5. G-CODE SPEICHERN UND SCHNEIDEN\n- Die beiden Z-Höhen stehen direkt über dem Speichern-Knopf. Nach dem Klick auf \"Schnitt-G-Code speichern …\" fragt das Programm erst nach den Z-Höhen und dann nach einer Sicherheitsprüfung. Erst nach \"Ja\" geht es weiter.\n- Teil 1 (nur Homing) startet OHNE Klingenhalter. Danach den Klingenhalter anbringen und Teil 2 (Schneiden) starten.\n- Beim ersten Lauf neben dem Drucker bleiben, Hand am Stopp-Knopf.\n\nACHTUNG\n- Alles auf eigene Gefahr. Schneiden mit einem 3D-Drucker ist eine zweckfremde Nutzung und kann Drucker, Bauplatte, Klinge und Material beschädigen.\n- Ein falscher Z-Wert kann die Klinge ins Bett treiben. Immer von oben herantasten.\n- Der Klingenhalter ist starr und gleicht keine Höhenunterschiede aus. Nur plan aufliegendes, dünnes Material schneiden (Folie, Papier). Dickes oder hartes Material nicht schneiden.\n- Seitliche Kräfte belasten den Druckkopf. Niedrige Geschwindigkeit und Beschleunigung wählen.\n- Hände vom Arbeitsbereich fernhalten, solange der Drucker läuft.\n- Ob dein Drucker eine rohe .gcode-Datei annimmt, ist nicht sicher. Falls die Datei abgelehnt wird, ist eine .gcode.3mf aus Bambu Studio nötig.\n"}</script>
+<script type="application/json" id="texts">{"tips": {"svg": "Le motif se charge toujours depuis un fichier SVG (graphique vectoriel).\n\nSont pris en compte : chemins, rectangles, cercles, ellipses, lignes, polygones et polylignes.\n• Les formes remplies en noir ou en gris sont contournées et (si demandé) hachurées.\n• Les formes avec un trait visible (stroke) sont tracées comme une ligne. L'épaisseur du trait est ignorée : c'est la ligne médiane qui est tracée.\n• Les formes remplies de blanc sont des réserves (par ex. détails blancs sur fond noir) et ne sont pas tracées.\n• Convertir le texte en chemins au préalable (Inkscape : Chemin > Objet en chemin). Il sera alors tracé en contour (deux lignes par trait).\n\nTEXTE EN TRAIT SIMPLE : le créer dans Inkscape avec l'extension « Hershey Text » (pas à pas dans « Guide … »), enregistrer en SVG et le charger ici.\n\nAstuce : tu peux aussi glisser le fichier SVG directement dans la fenêtre.", "machine": "Profil de l'imprimante. Il fixe la taille du plateau, la vitesse Z maximale et les commandes propres au firmware :\n\n• Bambu Lab (X2D, A1 mini) : G-code d'origine de l'outil.\n• Marlin (Ender 5, DiscoEasy) : la Partie 1 envoie M84 S0 pour que les moteurs restent alimentés entre les deux fichiers (sinon Marlin les coupe après ~2 min et la position est perdue). La Partie 2 rétablit le délai à 120 s.\n• Klipper : même principe avec SET_IDLE_TIMEOUT.\n\nLes dimensions sont des valeurs de départ : vérifie-les sur ta machine. Changer de profil recentre le papier sur le plateau s'il y tient.", "thick": "Épaissit ou amincit le motif. 0 = inchangé.\n\nFormes remplies (lettres converties en chemins, aplats) : le contour est décalé de cette valeur vers l'extérieur (valeur positive, la forme grossit) ou vers l'intérieur (valeur négative, elle s'amincit). Les réserves blanches se comportent à l'inverse. Avec les hachures, la zone hachurée grossit ou rétrécit aussi.\n\nLignes seules sans remplissage : avec une valeur positive, le stylo trace des lignes supplémentaires à 0,35 mm de part et d'autre. Le trait devient environ deux fois plus large que la valeur. Les valeurs négatives n'ont aucun effet (impossible de faire plus fin que le stylo).\n\nAstuce : choisir de petites valeurs (0,1 à 0,3 mm). Avec des formes fines et des valeurs négatives, la forme peut disparaître ou se chevaucher : toujours vérifier dans l'aperçu.\n\nLa valeur s'applique en millimètres sur le papier, quelle que soit la largeur.", "bed": "Taille du plateau en mm (X et Y). L'aperçu et la limitation des coordonnées du G-code en dépendent.\n\nLe profil machine remplit ces valeurs ; vérifie-les avec les vraies dimensions de ton imprimante.", "paper": "Largeur et hauteur de ta feuille en mm. La liste en dessous propose les formats courants.\n\nLa feuille doit tenir entièrement sur le plateau. Une feuille A4 (210 × 297 mm) est trop grande pour un plateau de 256 mm, et un A5 (148 × 210) trop grand pour l'A1 mini (180 mm).", "corner": "Coordonnée plateau du coin inférieur gauche de la feuille en mm (X, Y). L'origine (0/0) est le coin avant gauche du plateau.\n\nLa feuille doit être entièrement sur le plateau. Vérifie la position du coin avec un trait d'essai. « Centrer la feuille sur le plateau » calcule la position pour toi.", "margin": "Marge libre tout autour entre le bord de la feuille et le dessin, en mm (pointillés gris dans l'aperçu). Évite que le stylo sorte de la feuille.", "width": "Largeur du motif sur la feuille en mm. La hauteur découle des proportions du SVG.\n\n« Ajuster » prend la plus grande largeur possible dans la feuille (marge déduite), « Centrer » remet les deux décalages à 0.", "rot": "Fait pivoter le motif autour de son centre, en degrés. Les valeurs positives tournent dans le sens horaire (vue de dessus).\n\nLes boutons tournent par pas de 90°, par ex. pour un motif paysage sur une feuille portrait.", "off": "Décale le motif par rapport au centre de la feuille, en mm. Horizontal positif = vers la droite, vertical positif = vers le haut.\n\nTu peux aussi déplacer le motif directement à la souris dans l'aperçu.", "mirror": "Retourne le motif horizontalement (gauche et droite inversées). Utile par ex. pour décalquer au dos de la feuille.", "clip": "Coupe toutes les lignes qui dépassent du bord de la feuille (marge comprise), pour que le stylo ne sorte jamais du papier.\n\nSi l'option est désactivée, l'outil avertit avant l'enregistrement si quelque chose dépasse.", "outline": "Repasse au stylo les contours des formes remplies (noires/grises).\n\nÀ désactiver si seules les hachures sont voulues.", "stroke": "Trace les traits (stroke) du SVG comme des lignes. L'épaisseur est ignorée, c'est la ligne médiane qui est tracée.", "hatch": "Remplit les zones noires et grises de lignes parallèles (hachures). Plus la zone est sombre, plus c'est dense.\n\nLes formes blanches font réserve. Sans cette option, seuls les contours et les lignes sont tracés.", "spacing": "Écart entre deux lignes de hachure (ou deux lignes de contour en remplissage par contours), en mm. Plus petit = plus dense et plus sombre, mais nettement plus long.\n\nEn remplissage par contours, prendre environ la largeur du stylo (0,3 à 0,4 mm) pour un aplat plein.\n\nEn hachures, compter 2 à 3 fois la largeur du trait (feutre fin 0,3 à 0,5 mm : 0,8 à 1,5 mm ; crayon : 0,6 à 1,2 mm).", "angle": "Direction des hachures en degrés par rapport à la feuille (0° = horizontal, 90° = vertical). Indépendant de la rotation du motif.", "cross": "Repasse les zones les plus sombres dans une seconde direction (+90°). On obtient des hachures croisées et une zone plus sombre.", "inset": "Arrête les hachures à cette distance (mm) du bord de la zone, pour que le trait ne déborde pas du contour. Environ la moitié de la largeur du trait est une bonne valeur. 0 = jusqu'au bord.", "grey": "Rend les niveaux de gris par l'écartement : les zones sombres sont hachurées pleinement, les gris plus clairs une ligne sur 2, 3 ou 4.\n\nSans cette option, tous les remplissages non blancs sont hachurés pareil.", "simp": "Lisse et simplifie les contours. Une valeur plus haute (par ex. 0,2 mm) donne moins de points et un tracé plus calme et rapide, au prix des détails fins. Pour la meilleure qualité : 0,03 à 0,1 mm. 0 = désactivé.", "minlen": "Les lignes plus courtes que cette valeur sont ignorées. Les points et le bruit qui font monter et descendre le stylo pour rien disparaissent.", "profile": "Règle vitesse de tracé, accélération et vitesse de pose sur des valeurs de départ orientées qualité.\n\nFeutre fin : 20 mm/s, 800 mm/s².\nCrayon : encore plus lent (15 mm/s, 500 mm/s²) pour ne pas casser la mine.\n\nDès que tu modifies une de ces trois valeurs, la sélection passe sur « Valeurs perso ».", "zup": "Hauteur Z où le stylo passe en sécurité au-dessus du papier (hauteur de déplacement). Recommandé : hauteur de contact + 3 à 5 mm.\n\nPlus haut = plus sûr, mais chaque ligne prend un peu plus de temps.", "zdown": "VALEUR LA PLUS IMPORTANTE !\n\nHauteur Z à laquelle le stylo écrit. Z = 0 est la position où la buse touche le plateau (Bambu d'origine ; sous Marlin/Klipper, à condition que l'offset Z soit bien réglé). Si le stylo dépasse de 3 mm, le contact se fait vers Z = 3,1 mm.\n\nPour la trouver : faire le homing, poser la feuille, amener la tête au centre de la feuille, descendre Z par pas de 1 mm puis de 0,1 mm jusqu'à ce que la pointe touche juste le papier. Saisir cette valeur (avec un support à ressort, 0,3 à 0,5 mm de moins pour une légère pression).\n\nToujours approcher par le haut et vérifier avec un trait d'essai. Trop bas, le stylo est écrasé contre le plateau !", "fdraw": "Vitesse de tracé en mm/min (1200 = 20 mm/s). Plus lent = lignes plus propres, moins de vibrations.\n\nMeilleure qualité : feutre fin 900 à 1500, crayon 600 à 1000. En cas d'ondulations dans les cercles ou aux angles, baisser encore.", "accel": "Accélération en mm/s² (envoyée par M204 S…). Les Bambu accélèrent très fort par défaut, ce qui fait vibrer les lignes aux angles et dans les courbes.\n\nBas (500 à 1000) = lignes calmes et propres. 0 = ne rien envoyer.\n\nL'imprimante peut limiter ou remplacer cette valeur selon le profil de vitesse (Silencieux/Standard/Sport) ou ses limites firmware.", "ftravel": "Vitesse des déplacements stylo levé en mm/min (6000 = 100 mm/s). On peut aller plus vite ici. Si la feuille ou la tête tremble, descendre à 4000.", "fz": "Vitesse de montée et descente du stylo en mm/min. S'applique à la levée et à la partie rapide de la descente. Le dernier millimètre avant le papier se fait à la vitesse « Pose lente ».\n\nLe profil machine limite cette valeur au maximum courant du firmware (par ex. 600 mm/min sur Ender 5).", "fland": "Vitesse du dernier millimètre de descente avant le papier, en mm/min. Une pose lente évite les pâtés d'encre (feutre), les mines cassées (crayon) et les marques d'impact en début de trait.", "home": "Ajoute G28 (prise d'origine) au début, pour que l'imprimante connaisse sa position.\n\nLe porte-stylo ne doit PAS être monté pendant le homing. D'où l'option « Deux fichiers » : la Partie 1 fait uniquement le homing, la Partie 2 dessine.", "style": "Contour seul : seuls les contours des formes et les traits du SVG sont tracés.\n\nHachuré : en plus, les zones noires et grises sont remplies de lignes parallèles (le contour est conservé). Les formes blanches font réserve. Les gris sont hachurés plus clair (plus espacé).\n\nRemplissage par contours (suit le bord) : la zone n'est pas hachurée mais remplie de lignes qui suivent le contour. Le contour est décalé pas à pas vers l'intérieur (comme les cernes d'un tronc) jusqu'à remplir la zone. Pour du texte et des zones étroites, c'est bien plus rapide que les hachures, car le stylo se lève rarement, et plus propre. L'écart doit être proche de la largeur du stylo (0,3 à 0,4 mm pour un aplat plein). Angle et hachures croisées ne s'appliquent pas. Les trous blancs restant entre les anneaux (traits étroits, extrémités, jonctions) sont comblés automatiquement par des lignes médianes et de petits traits.", "pause": "Le porte-stylo ne doit pas être monté pendant le homing. Deux fichiers sont donc générés :\n\nPartie 1 (_Partie1_Homing.gcode) fait uniquement le homing. Ensuite Z remonte de 50 mm (Z bas + 50 mm) pour laisser la place de monter le porte-stylo. La tête reste en place en XY, puis le job se termine. Sous Marlin/Klipper, elle empêche aussi la coupure automatique des moteurs.\nTu montes alors tranquillement le porte-stylo.\nPartie 2 (_Partie2_Dessin.gcode) se lance quand tu es prêt. Elle ne contient pas de homing, monte d'abord Z à « Stylo haut » et seulement ensuite commence les mouvements XY.\n\nTu décides ainsi de la durée de la pause. Important : ne pas éteindre l'imprimante entre les deux parties ni désactiver les moteurs, sinon la position est perdue.", "sim": "Joue le tracé en animation, dans l'ordre et aux vitesses des réglages. Un anneau rouge montre la tête : plein = stylo baissé, vide = déplacement.\n\nLancer / Pause / Reprendre : met l'animation en pause ou la relance. Le curseur permet de sauter n'importe où. Vitesse : la simulation tourne plus vite que la réalité (par ex. 60× = une minute de tracé en une seconde). Fin : retour à la vue normale avec le dessin complet.\n\nTu repères ainsi détours, déplacements inutiles et ordre des lignes avant de lancer l'imprimante. La durée est une estimation ; la vraie machine peut être un peu plus lente.", "knife": "Déport de lame : distance entre l'axe de rotation du porte-lame et la pointe de la lame. La pointe suit l'axe (la tête) avec un retard. Typiquement 0,25 à 0,6 mm, souvent plus pour les lames à grand angle (60°). La valeur exacte est donnée par le fabricant de la lame, ou se mesure.\n\nTrop petit : angles arrondis. Trop grand : angles qui débordent. Vérifier avec une découpe d'essai (petit carré) et ajuster par petits pas.", "cornerang": "Angle d'angle : au-delà de ce changement de direction, la tête décrit un petit arc autour de l'angle pour que la lame pivote et que l'angle soit net. Les changements plus faibles (courbes) se font sans arc.\n\nPar défaut 25°.", "overcut": "Surcoupe : les contours fermés démarrent sur un bord droit et dépassent un peu le point de départ à la fin. Le contour est ainsi coupé entièrement, sans pont restant. Usuel : 0,5 à 2 mm.\n\nLes contours ne démarrent jamais dans un angle mais au milieu de leur plus long côté.", "zup_cut": "Hauteur de la lame en déplacement (levée). La pointe doit être nettement au-dessus du matériau, normalement 3 à 5 mm au-dessus de « Z lame basse ».\n\nAttention : trop bas, la lame frotte sur le matériau pendant les déplacements.", "zdown_cut": "Hauteur du porte-lame pendant la découpe. Elle fixe la profondeur : le vinyle doit être coupé entièrement, pas le papier support en dessous (« kiss-cut »).\n\nApprocher par le haut par pas de 0,05 mm et vérifier avec une petite découpe d'essai. Trop bas : la lame traverse le support, entame le martyr ou abîme le plateau.\n\nLe porte-lame rigide ne compense aucune différence de hauteur : le matériau doit être parfaitement à plat.", "profile_cut": "Valeurs de départ pour la vitesse, l'accélération et la pose lente de la lame.\n\nVinyle : 25 mm/s, 500 mm/s². Papier / film fin : 20 mm/s, 400 mm/s². La pose est particulièrement lente pour que la lame ne saute pas dans le matériau.\n\nCe ne sont que des valeurs de départ : plus lent coupe en général plus proprement. Faire d'abord une petite découpe d'essai. Dès que tu modifies une valeur, la sélection passe sur « Valeurs perso ».", "fdraw_cut": "Vitesse de découpe en mm/min (1500 mm/min = 25 mm/s). Trop rapide : la lame oscille, angles et courbes deviennent imprécis, le matériau peut glisser. Dans le doute, plus lent."}, "guide": "GUIDE - TRACEUR À STYLO\n=======================\n\nÀ côté de presque chaque valeur se trouve un petit « ? » avec une explication.\n\n1. PRÉPARER LE MATÉRIEL\n- Fixer le stylo sur la tête, idéalement avec un support qui le guide en Z avec un ressort (indispensable pour le crayon).\n- La pointe du stylo doit dépasser de quelques millimètres sous la buse.\n- Fixer la feuille avec du ruban de masquage ou des aimants. Elle doit être à plat et ne pas glisser.\n- Buse et plateau restent froids : le G-code ne contient aucune commande de chauffe.\n\n2. CHOISIR LA MACHINE\n- Sélectionner le profil (X2D, A1 mini, Ender 5 Marlin/Klipper, DiscoEasy). Il règle le plateau et les commandes propres au firmware.\n- Vérifier les dimensions proposées sur ta machine.\n\n3. TROUVER LA HAUTEUR Z\n- Z = 0 est la position où la buse touche le plateau (sous Marlin/Klipper : offset Z correctement réglé). Si le stylo dépasse de 3 mm, il touche le papier vers Z = 3,1 mm (3 mm + ~0,1 mm de papier).\n- Faire le homing, poser la feuille, amener la tête au centre de la feuille.\n- Descendre Z par pas de 1 mm, puis de 0,1 mm, jusqu'à ce que la pointe touche juste le papier. Noter cette valeur.\n- « Z stylo bas » = hauteur de contact (avec support à ressort, 0,3 à 0,5 mm de moins pour une légère pression).\n- « Z stylo haut » = hauteur de contact + 3 à 5 mm.\n- Toujours approcher par le haut, ne jamais descendre trop bas.\n\n4. VÉRIFIER LES RÉGLAGES\n- Saisir taille de plateau et de feuille, et la position du coin inférieur gauche de la feuille (ou « Centrer la feuille sur le plateau »).\n- Choisir le profil de stylo (feutre fin ou crayon).\n- Pour tester, tracer d'abord un SVG petit et simple (un carré et un cercle).\n- Le stylo n'écrit pas : diminuer « Z stylo bas » par pas de 0,2 mm. Il appuie ou gratte : augmenter.\n- Ondulations aux angles et dans les cercles = vibrations : baisser vitesse de tracé et accélération.\n- Le dessin n'est pas où prévu : corriger le coin de la feuille (X, Y).\n\n5. CHARGER ET PLACER LE MOTIF\n- « Charger un SVG … » (ou glisser le fichier dans la fenêtre). Le motif est ajusté automatiquement à la feuille.\n- Régler largeur, rotation, décalage et miroir. Dans l'aperçu, le motif se déplace à la souris. Les pointillés bleus montrent son cadre.\n- Choisir le style : contour seul, hachuré (angle, écart, hachures croisées) ou remplissage par contours (lignes qui suivent le bord vers l'intérieur, écart ≈ largeur du stylo ; souvent le meilleur choix pour du texte).\n- « Épaisseur » : épaissit ou amincit les formes remplies (contour vers l'extérieur/intérieur) et épaissit les traits (lignes supplémentaires à côté).\n\nTEXTE EN TRAIT SIMPLE (INKSCAPE)\nLes polices normales sont tracées en contour (deux lignes par trait). Pour une seule ligne par trait, il faut une police « monotrait ». Inkscape en fournit depuis la version 1.0 :\n1. Avec l'outil Texte (T), cliquer sur la zone de travail et taper le texte. Police et taille importent peu : la taille se règle ici via « Largeur ».\n2. Avec l'outil de sélection (flèche), cliquer sur le texte pour le sélectionner.\n3. Menu Extensions > Texte > Hershey Text …\n4. Choisir une police monotrait (par ex. une sans-serif « 1-stroke » ou une cursive). Activer l'aperçu en direct si disponible, puis Appliquer et Fermer.\n5. Supprimer le texte d'origine s'il est toujours là. Il ne reste que le monotrait.\n6. Fichier > Enregistrer sous … en SVG (SVG Inkscape ou SVG simple).\n7. Ici : « Charger un SVG … ». Le style de tracé n'a pas d'importance pour un monotrait.\n\nSIMULATION\n- Sous l'aperçu, « Lancer la simulation » joue le tracé (vitesse réglable, curseur pour sauter). Un anneau rouge montre la tête. « Fin » réaffiche le dessin complet.\n\n6. ENREGISTRER LE G-CODE ET IMPRIMER\n- Les deux hauteurs Z sont juste au-dessus du bouton d'enregistrement. Après « Enregistrer le G-code … », l'outil redemande explicitement si « Z stylo haut » et « Z stylo bas » sont justes. Il ne continue qu'après « Oui ».\n- Transférer ensuite le fichier sur l'imprimante (clé USB, réseau, Bambu Studio, Mainsail/Fluidd…).\n- Avec « Deux fichiers », tu obtiens la Partie 1 (homing seul) et la Partie 2 (dessin). Lancer la Partie 1, monter ensuite le porte-stylo, puis lancer la Partie 2 quand tu es prêt.\n- Au premier vrai passage, rester à côté de l'imprimante, le doigt sur le bouton d'arrêt.\n\nATTENTION\n- Le porte-stylo ne doit pas être monté pendant le homing (G28). Lancer d'abord la Partie 1 (homing seul), monter le support, puis lancer la Partie 2. Le maintien de la position entre deux jobs n'est pas garanti sur toutes les machines (non testé sur X2D).\n- Sur les imprimantes à deux buses, la buse inutilisée ne doit pas frotter sur le papier ou le stylo.\n- Il n'est pas certain que ton imprimante accepte un fichier .gcode brut. S'il est refusé (Bambu), il faut un .gcode.3mf issu de Bambu Studio.\n- Régler un profil de vitesse calme sur l'imprimante (Silencieux ou Standard). Un profil plus rapide peut écraser les valeurs du G-code.\n", "guideCut": "GUIDE DÉCOUPE (LAME TRAÎNANTE)\n==============================\n\nEn mode découpe, seuls les contours du SVG sont coupés (ni remplissage ni hachures). Les trous, par ex. dans les lettres O ou A, sont coupés aussi. Les contours intérieurs passent d'abord, le contour extérieur en dernier, pour que la pièce tienne le plus longtemps possible.\n\nÀ côté de presque chaque valeur se trouve un petit « ? » avec une explication.\n\n1. PRÉPARER LE MATÉRIEL\n- Insérer la lame dans le porte-lame. Elle doit à peine dépasser : pour un film fin, juste un peu plus que l'épaisseur du film (capuchon moleté du support, voir les consignes du fabricant).\n- Fixer le porte-lame sur la tête. Il doit être serré et ne pas bouger.\n- Poser le matériau (par ex. vinyle adhésif sur papier support) à plat sur un tapis de découpe ou une plaque martyre et le fixer au ruban de masquage. Le plateau doit être protégé.\n- Buse et plateau restent froids : le G-code ne contient aucune commande de chauffe.\n- Attention, la lame est tranchante. Ne pas toucher la pointe au montage et au réglage.\n\n2. TROUVER LA HAUTEUR Z\n- Z = 0 est la position où la buse touche le plateau. Selon le support, la pointe de la lame est quelques millimètres plus bas.\n- Faire le homing, poser le matériau, amener la tête au-dessus.\n- Descendre par le haut par pas de 1 mm, puis de 0,05 mm, jusqu'à ce que la lame touche juste le matériau. Ne jamais descendre trop bas.\n- « Z lame basse » = hauteur où le film est coupé entièrement, mais pas le papier support (kiss-cut). Seules des découpes d'essai permettent de la trouver.\n- « Z lame haute » = hauteur de contact + 3 à 5 mm.\n\n3. DÉCOUPE D'ESSAI\n- Couper d'abord un petit carré (20 × 20 mm) et un petit cercle, idéalement sur une chute.\n- Film pas traversé : diminuer Z par pas de 0,05 mm. Support traversé ou profondément entaillé : augmenter Z.\n- Angles arrondis ou qui débordent : ajuster le déport de lame (distance axe-pointe, typiquement 0,25 à 0,6 mm).\n- Contour pas entièrement fermé : augmenter la surcoupe.\n- Le matériau glisse ou la lame oscille : baisser vitesse et accélération.\n\n4. CHARGER ET PLACER LE MOTIF\n- « Charger un SVG … » (ou glisser le fichier dans la fenêtre). Le motif est ajusté automatiquement au matériau.\n- Convertir texte et formes en chemins dans Inkscape au préalable (Chemin > Objet en chemin). Les polices monotrait (Hershey) ne conviennent pas à la découpe : ce sont des lignes sans contour.\n- Seules les formes avec contour ou remplissage sombre sont coupées. Les formes claires ou blanches (par ex. une étoile blanche sur un disque noir) sont des réserves et ne sont PAS coupées. Pour obtenir un trou, créer un vrai trou dans Inkscape (Chemin > Différence).\n- Régler largeur, rotation, décalage et miroir. Dans l'aperçu, le motif se déplace à la souris. La simulation montre le trajet de la tête. Les petits arcs aux angles et la surcoupe sont voulus.\n- La taille et la position de la feuille correspondent à la planche de matériau. La marge limite la zone de découpe.\n\n5. ENREGISTRER LE G-CODE ET DÉCOUPER\n- Les deux hauteurs Z sont juste au-dessus du bouton d'enregistrement. Après « Enregistrer le G-code de découpe … », l'outil demande d'abord les hauteurs Z puis une vérification de sécurité. Il ne continue qu'après « Oui ».\n- La Partie 1 (homing seul) se lance SANS porte-lame. Monter ensuite le porte-lame et lancer la Partie 2 (découpe).\n- Au premier passage, rester à côté de l'imprimante, la main sur le bouton d'arrêt.\n\nATTENTION\n- Tout se fait à tes risques. Découper avec une imprimante 3D est un usage détourné et peut abîmer imprimante, plateau, lame et matériau.\n- Une mauvaise valeur Z peut enfoncer la lame dans le plateau. Toujours approcher par le haut.\n- Le porte-lame est rigide et ne compense aucune différence de hauteur. Ne couper que du matériau fin et bien à plat (film, papier). Jamais de matériau épais ou dur.\n- Les efforts latéraux sollicitent la tête. Choisir une vitesse et une accélération basses.\n- Garder les mains hors de la zone de travail tant que l'imprimante tourne.\n- Il n'est pas certain que ton imprimante accepte un fichier .gcode brut. S'il est refusé (Bambu), il faut un .gcode.3mf issu de Bambu Studio.\n"}</script>
 <script type="text/plain" id="engine-src">"use strict";
 /* Rechenkern: Geometrie, Versatz, Schraffur, Konturfuellung, Reihenfolge, G-Code.
    Laeuft im Web-Worker und im Hauptthread (identischer Code). Punkte sind {x, y}, alle Masse in mm. */
@@ -1057,33 +1061,62 @@ var Engine = (function () {
     return out;
   }
 
-  // ------------------------------------------------------------------ G-Code
+  // ------------------------------------------------------------------ G-code
   function f3(v) { return v.toFixed(3); }
-  function C(v) { if (v <= 0) v = 0; return f3(v); }
+  /** Nombre compact pour le G-code : 3 décimales max, sans zéros inutiles (fichiers ~15 % plus légers). */
+  function n3(v) {
+    var s = v.toFixed(3);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s === "-0" ? "0" : s;
+  }
+  function C(v) { if (v <= 0) v = 0; return n3(v); }
   function Fd(v) { return String(Math.round(v)); }
   function cl(v, max) { return v < 0 ? 0 : (v > max ? max : v); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function stamp() {
+    var now = new Date();
+    return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) + " " + pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+  }
+  /** G-code 100 % ASCII : accents retirés des commentaires (certains firmwares lisent mal l'UTF-8). */
+  function ascii(t) {
+    if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return t.replace(/[\u2018\u2019]/g, "'").replace(/[^\x09\x0a\x0d\x20-\x7e]/g, "?");
+  }
+  function flavorOf(m) { return (m.machine && m.machine.flavor) || "bambu"; }
+  function machineName(m) { return (m.machine && m.machine.name) || "Bambu Lab"; }
+
+  /** Émetteur G1 avec avance modale : F n'est réécrit que lorsqu'il change. */
+  function Emitter() { this.g = []; this.f = -1; }
+  Emitter.prototype.raw = function (s) { this.g.push(s); };
+  Emitter.prototype.move = function (axes, f, comment) {
+    var s = "G1 " + axes;
+    var fr = Math.round(f);
+    if (fr !== this.f) { s += " F" + fr; this.f = fr; }
+    if (comment) s += " ; " + comment;
+    this.g.push(s);
+  };
 
   function gcodeWrite(paths, m, label, version) {
     var slow = Math.min(1.0, m.zUp - m.zDown);
-    var g = [];
-    var now = new Date();
-    var TL = m.cut ? "Klinge" : "Stift", TH = m.cut ? "Klingenhalter" : "Stifthalter";
-    g.push("; Stiftplotter " + version + (m.cut ? " SCHNEIDEN (Schleppmesser)" : "") + " G-Code - " + label);
-    g.push("; Erzeugt am " + now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) + " " + pad2(now.getHours()) + ":" + pad2(now.getMinutes()));
-    g.push("; Pfade: " + paths.length);
-    g.push("; Z oben " + f3(m.zUp) + " / Z unten " + f3(m.zDown) + (m.cut ? " / Schneiden F" : " / Zeichnen F") + Fd(m.fDraw) + " / Beschleunigung " + Fd(m.accel));
-    g.push("; KEINE Extrusion, Heizung bleibt aus");
-    g.push("G21 ; mm");
-    g.push("G90 ; absolut");
+    var e = new Emitter();
+    var TL = m.cut ? "lame" : "stylo", TH = m.cut ? "porte-lame" : "porte-stylo";
+    var fl = flavorOf(m);
+    e.raw("; Stiftplotter FR " + version + (m.cut ? " DÉCOUPE (lame traînante)" : " DESSIN") + " - " + label);
+    e.raw("; Machine : " + machineName(m) + " (" + fl + ")");
+    e.raw("; Généré le " + stamp());
+    e.raw("; Tracés : " + paths.length);
+    e.raw("; Z haut " + n3(m.zUp) + " / Z bas " + n3(m.zDown) + (m.cut ? " / Découpe F" : " / Dessin F") + Fd(m.fDraw) + " / Accélération " + Fd(m.accel));
+    e.raw("; AUCUNE extrusion, aucune chauffe");
+    e.raw("G21 ; mm");
+    e.raw("G90 ; absolu");
     if (m.home && m.pause) {
-      g.push("; TEIL 2 - kein G28: der Drucker muss mit Teil 1 referenziert sein, der " + TH + " ist montiert.");
-      g.push("; Start in der Wechselhoehe von Teil 1, danach faehrt Z auf '" + TL + " oben', erst dann beginnt die Bewegung in XY.");
+      e.raw("; PARTIE 2 - pas de G28 : l'imprimante doit avoir été référencée par la Partie 1, le " + TH + " est monté.");
+      e.raw("; Départ à la hauteur de montage de la Partie 1, Z monte d'abord à '" + TL + " haut', puis seulement les mouvements XY.");
     } else if (m.home) {
-      g.push("G28 ; Homing");
+      e.raw("G28 ; prise d'origine");
     }
-    if (m.accel > 0) g.push("M204 S" + Fd(m.accel) + " ; Beschleunigung");
-    g.push("G1 Z" + f3(m.zUp) + " F" + Fd(m.fZ) + " ; " + TL + " hoch");
+    if (m.accel > 0) e.raw("M204 S" + Fd(m.accel) + " ; accélération");
+    e.move("Z" + n3(m.zUp), m.fZ, TL + " levé");
 
     var down = false, cx = -1e9, cy = -1e9;
     for (var i = 0; i < paths.length; i++) {
@@ -1091,38 +1124,49 @@ var Engine = (function () {
       var x0 = cl(p[0].x, m.bedX), y0 = cl(p[0].y, m.bedY);
       var joined = down && Math.abs(x0 - cx) < JoinTol && Math.abs(y0 - cy) < JoinTol;
       if (!joined) {
-        if (down) g.push("G1 Z" + f3(m.zUp) + " F" + Fd(m.fZ));
-        g.push("G1 X" + C(x0) + " Y" + C(y0) + " F" + Fd(m.fTravel));
-        if (m.zUp - m.zDown > slow + 0.001) g.push("G1 Z" + f3(m.zDown + slow) + " F" + Fd(m.fZ));
-        g.push("G1 Z" + f3(m.zDown) + " F" + Fd(m.fLand) + " ; langsam absetzen");
+        if (down) e.move("Z" + n3(m.zUp), m.fZ);
+        e.move("X" + C(x0) + " Y" + C(y0), m.fTravel);
+        if (m.zUp - m.zDown > slow + 0.001) e.move("Z" + n3(m.zDown + slow), m.fZ);
+        e.move("Z" + n3(m.zDown), m.fLand, "pose lente");
         down = true;
       }
+      var lx = joined ? cx : x0, ly = joined ? cy : y0;
       for (var k = 1; k < p.length; k++) {
-        cx = cl(p[k].x, m.bedX); cy = cl(p[k].y, m.bedY);
-        g.push("G1 X" + C(cx) + " Y" + C(cy) + " F" + Fd(m.fDraw));
+        var nx = cl(p[k].x, m.bedX), ny = cl(p[k].y, m.bedY);
+        if (Math.abs(nx - lx) < 5e-4 && Math.abs(ny - ly) < 5e-4) continue;   // mouvement nul après arrondi : ignoré
+        lx = nx; ly = ny;
+        e.move("X" + C(lx) + " Y" + C(ly), m.fDraw);
       }
+      cx = lx; cy = ly;
     }
-    if (down) g.push("G1 Z" + f3(m.zUp) + " F" + Fd(m.fZ));
-    g.push("G1 Z" + f3(m.zUp + 10) + " F" + Fd(m.fZ));
-    g.push("G1 X" + C(m.bedX / 2) + " Y" + C(m.bedY - 10) + " F" + Fd(m.fTravel) + " ; parken");
-    g.push("M400 ; warten bis fertig");
-    return g.join("\n") + "\n";
+    if (down) e.move("Z" + n3(m.zUp), m.fZ);
+    e.move("Z" + n3(m.zUp + 10), m.fZ);
+    e.move("X" + C(m.bedX / 2) + " Y" + C(m.bedY - 10), m.fTravel, "parking");
+    e.raw("M400 ; attendre la fin des mouvements");
+    if (m.home && m.pause) {
+      if (fl === "marlin") e.raw("M84 S120 ; rétablit la coupure auto des moteurs (120 s, valeur Marlin par défaut)");
+      else if (fl === "klipper") e.raw("SET_IDLE_TIMEOUT TIMEOUT=600 ; rétablit le délai d'inactivité Klipper par défaut");
+    }
+    return ascii(e.g.join("\n") + "\n");
   }
 
-  /** Teil 1: nur Homing, danach faehrt das Bett 50 mm weiter nach unten (kein M84). */
+  /** Partie 1 : homing seul, puis Z remonte de 50 mm (pas de M84). Sous Marlin/Klipper, les moteurs restent alimentés. */
   function gcodeHoming(m, label, version) {
-    var now = new Date();
     var g = [];
-    var TH = m.cut ? "Klingenhalter" : "Stifthalter";
-    g.push("; Stiftplotter " + version + " TEIL 1 (nur Homing) - " + label);
-    g.push("; Erzeugt am " + now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) + " " + pad2(now.getHours()) + ":" + pad2(now.getMinutes()));
-    g.push("; Danach " + TH + " anbringen und Teil 2 starten.");
+    var TH = m.cut ? "porte-lame" : "porte-stylo";
+    var fl = flavorOf(m);
+    g.push("; Stiftplotter FR " + version + " PARTIE 1 (homing seul) - " + label);
+    g.push("; Machine : " + machineName(m) + " (" + fl + ")");
+    g.push("; Généré le " + stamp());
+    g.push("; Ensuite : monter le " + TH + " puis lancer la Partie 2.");
     g.push("G21 ; mm");
-    g.push("G90 ; absolut");
-    g.push("G28 ; Homing");
-    g.push("G1 Z" + f3(m.zDown + 50) + " F" + Fd(m.fZ) + " ; Bett 50 mm weiter nach unten: Platz fuer den " + TH);
-    g.push("M400 ; warten bis fertig");
-    return g.join("\n") + "\n";
+    g.push("G90 ; absolu");
+    g.push("G28 ; prise d'origine");
+    if (fl === "marlin") g.push("M84 S0 ; moteurs toujours alimentés : la position est conservée jusqu'à la Partie 2");
+    else if (fl === "klipper") g.push("SET_IDLE_TIMEOUT TIMEOUT=7200 ; 2 h avant coupure : la position est conservée jusqu'à la Partie 2");
+    g.push("G1 Z" + n3(m.zDown + 50) + " F" + Fd(m.fZ) + " ; Z + 50 mm : place pour monter le " + TH);
+    g.push("M400 ; attendre la fin des mouvements");
+    return ascii(g.join("\n") + "\n");
   }
 
   return {
@@ -1209,13 +1253,13 @@ var SvgLoader = (function () {
   };
   PathReader.prototype.num = function () {
     var v = this.tryNumber();
-    if (v === null) throw new Error("Zahl erwartet an Position " + this.i);
+    if (v === null) throw new Error("Nombre attendu à la position " + this.i);
     return v;
   };
   PathReader.prototype.flag = function () {
     this.skipSep();
     if (this.i < this.s.length && (this.s[this.i] === "0" || this.s[this.i] === "1")) { var f = this.s[this.i] === "1"; this.i++; return f; }
-    throw new Error("Bogen-Flag (0/1) erwartet an Position " + this.i);
+    throw new Error("Indicateur d'arc (0/1) attendu à la position " + this.i);
   };
 
   function numbers(s) {
@@ -1236,8 +1280,8 @@ var SvgLoader = (function () {
       if (r.atEnd()) break;
       var c = r.tryCommand();
       if (c !== null) cmd = c;
-      else if (cmd === " ") throw new Error("Zahl ohne vorangehenden Pfadbefehl");
-      else if (!r.hasNumber()) throw new Error("Unerwartetes Zeichen im Pfad");
+      else if (cmd === " ") throw new Error("Nombre sans commande de chemin qui le précède");
+      else if (!r.hasNumber()) throw new Error("Caractère inattendu dans le chemin");
       var rel = cmd === cmd.toLowerCase() && cmd !== cmd.toUpperCase();
       var C = cmd.toUpperCase();
       var ox = rel ? cx : 0, oy = rel ? cy : 0;
@@ -1293,7 +1337,7 @@ var SvgLoader = (function () {
           break;
         }
         default:
-          throw new Error("Unbekannter Pfadbefehl '" + cmd + "'");
+          throw new Error("Commande de chemin inconnue '" + cmd + "'");
       }
       prev = C;
     }
@@ -1511,15 +1555,15 @@ var SvgLoader = (function () {
     var name = el.localName;
     if (SKIP[name.toLowerCase()]) return;
     if (name === "text" || name === "tspan" || name === "textPath") {
-      addWarning(des, "Text-Elemente werden nicht unterstützt. Bitte Text vorher in Pfade umwandeln (z. B. Inkscape: Pfad > Objekt in Pfad umwandeln).");
+      addWarning(des, "Les éléments texte ne sont pas pris en charge. Convertis le texte en chemins au préalable (Inkscape : Chemin > Objet en chemin).");
       return;
     }
     if (name === "image") {
-      addWarning(des, "Eingebettete Bilder (Pixelgrafiken) werden ignoriert. Nur Vektorformen werden verwendet.");
+      addWarning(des, "Les images intégrées (bitmap) sont ignorées. Seules les formes vectorielles sont utilisées.");
       return;
     }
     if (name === "use") {
-      addWarning(des, "<use>-Verweise werden nicht unterstützt und ignoriert.");
+      addWarning(des, "Les références <use> ne sont pas prises en charge et sont ignorées.");
       return;
     }
 
@@ -1555,7 +1599,7 @@ var SvgLoader = (function () {
       shape.fill = fp.light ? 2 : 1;
       shape.lum = fp.lum;
       if (st["fill"] !== undefined && st["fill"].trim().toLowerCase().indexOf("url(") === 0)
-        addWarning(des, "Verläufe/Muster als Füllung werden als mittleres Grau behandelt.");
+        addWarning(des, "Les dégradés et motifs de remplissage sont traités comme un gris moyen.");
     }
     var sp = parsePaint(st["stroke"]);
     if (!hidden && sp !== null && !sp.light && !(st["stroke-opacity"] !== undefined && isZero(st["stroke-opacity"])))
@@ -1585,7 +1629,7 @@ var SvgLoader = (function () {
         default: isShape = false; break;
       }
     } catch (ex) {
-      addWarning(des, "Ein Element <" + name + "> konnte nicht gelesen werden und wird ignoriert (" + ex.message + ").");
+      addWarning(des, "Un élément <" + name + "> n'a pas pu être lu et est ignoré (" + ex.message + ").");
       shape.subs = [];
     }
     if (isShape) {
@@ -1599,9 +1643,9 @@ var SvgLoader = (function () {
   function load(text) {
     var doc = new DOMParser().parseFromString(text, "image/svg+xml");
     if (doc.getElementsByTagName("parsererror").length > 0)
-      throw new Error("Die Datei ist keine gültige SVG-Datei (XML-Fehler).");
+      throw new Error("Le fichier n'est pas un SVG valide (erreur XML).");
     var root = doc.documentElement;
-    if (!root || root.localName !== "svg") throw new Error("Die Datei ist keine gültige SVG-Datei (kein <svg>-Element).");
+    if (!root || root.localName !== "svg") throw new Error("Le fichier n'est pas un SVG valide (pas d'élément <svg>).");
 
     var css = {};
     var all = doc.getElementsByTagName("*");
@@ -1614,10 +1658,10 @@ var SvgLoader = (function () {
     var use = raw.filter(function (s) { return s.subs.length > 0 && (s.fill === 1 || s.stroke); });
     if (use.length === 0) {
       raw.forEach(function (s) { if (s.subs.length > 0 && s.fill === 0 && !s.stroke) { s.stroke = true; use.push(s); } });
-      if (use.length > 0) des.warnings.push("Alle Formen haben weder Füllung noch Strich. Sie werden als Linien gezeichnet.");
+      if (use.length > 0) des.warnings.push("Aucune forme n'a de remplissage ni de trait. Elles sont tracées comme des lignes.");
     }
     if (use.length === 0)
-      throw new Error("In der SVG-Datei wurde nichts Zeichenbares gefunden.\nVerwendet werden Pfade, Rechtecke, Kreise, Ellipsen, Linien, Polygone und Polylinien mit schwarzer/grauer Füllung oder sichtbarem Strich. Rein weiße Formen werden nicht gezeichnet.");
+      throw new Error("Rien de traçable dans ce fichier SVG.\nSont pris en compte : chemins, rectangles, cercles, ellipses, lignes, polygones et polylignes avec un remplissage noir/gris ou un trait visible. Les formes entièrement blanches ne sont pas tracées.");
 
     var anyDarkFill = use.some(function (s) { return s.fill === 1; });
     var useSet = new Set(use);
@@ -1629,7 +1673,7 @@ var SvgLoader = (function () {
       if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x; if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
     }); }); });
     var diag = Math.sqrt((maxX - minX) * (maxX - minX) + (maxY - minY) * (maxY - minY));
-    if (!(diag > 0)) throw new Error("Das Design hat keine Ausdehnung.");
+    if (!(diag > 0)) throw new Error("Le motif n'a aucune dimension.");
     var segLen = diag / 2000.0, eps = diag * 1e-9;
 
     des.minX = des.minY = Infinity; des.maxX = des.maxY = -Infinity;
@@ -1674,9 +1718,9 @@ var SvgLoader = (function () {
         if (o.fill === 2) des.eraseCount++;
       }
     });
-    if (des.shapes.length === 0 || des.minX === Infinity) throw new Error("In der SVG-Datei wurden keine verwendbaren Formen gefunden.");
+    if (des.shapes.length === 0 || des.minX === Infinity) throw new Error("Aucune forme exploitable dans ce fichier SVG.");
     var W = function () { return des.maxX - des.minX; }, H = function () { return des.maxY - des.minY; };
-    if (!(W() > 0) && !(H() > 0)) throw new Error("Das Design hat keine Ausdehnung.");
+    if (!(W() > 0) && !(H() > 0)) throw new Error("Le motif n'a aucune dimension.");
     if (!(W() > 0)) { var hh = H(); des.minX -= hh * 0.5; des.maxX += hh * 0.5; }
     if (!(H() > 0)) { var ww = W(); des.minY -= ww * 0.5; des.maxY += ww * 0.5; }
     des.w = W(); des.h = H();
@@ -1691,12 +1735,13 @@ var SvgLoader = (function () {
 (function () {
 "use strict";
 
-var VERSION = "3.0";
+var VERSION = "3.0-fr.1";
 var TEXTS = JSON.parse(document.getElementById("texts").textContent);
 var TIPS = TEXTS.tips, GUIDE = TEXTS.guide;
 var ENGINE_SRC = document.getElementById("engine-src").textContent;
 var Engine = new Function(ENGINE_SRC + "\n;return Engine;")();
-var STORE_KEY = "stiftplotter-x2d-settings-v1";
+var STORE_KEY = "stiftplotter-fr-settings-v1";
+var OLD_STORE_KEY = "stiftplotter-x2d-settings-v1";   // réglages de la version allemande, repris une fois
 
 // ------------------------------------------------------------------ kleine Helfer
 function h(tag, props, kids) {
@@ -1749,11 +1794,11 @@ function dialog(o) {
 }
 function info(title, text) { return dialog({ title: title, text: text, buttons: [{ label: "OK", value: true, primary: true, focus: true }], cancelValue: true }); }
 function ask(title, text, defaultNo) {
-  return dialog({ title: title, text: text, buttons: [{ label: "Ja", value: true, primary: !defaultNo, focus: !defaultNo }, { label: "Nein", value: false, primary: !!defaultNo, focus: !!defaultNo }], cancelValue: false });
+  return dialog({ title: title, text: text, buttons: [{ label: "Oui", value: true, primary: !defaultNo, focus: !defaultNo }, { label: "Non", value: false, primary: !!defaultNo, focus: !!defaultNo }], cancelValue: false });
 }
 
 // ------------------------------------------------------------------ Zustand
-var design = null, designName = "Design";
+var design = null, designName = "Motif";
 var result = null, resultParams = null;
 var updating = true, busy = false, pending = false;
 var computeTimer = null, worker = null, jobId = 0, workerUrl = null;
@@ -1762,12 +1807,13 @@ var U = {};               // Oberflaechen-Elemente
 var prev;                 // Vorschau
 var mode = "draw", modeChosen = false;   // "draw" = Zeichnen, "cut" = Schneiden
 function isCut() { return mode === "cut"; }
-function holder() { return isCut() ? "Klingenhalter" : "Stifthalter"; }
-function toolWord() { return isCut() ? "Klinge" : "Stift"; }
+function holder() { return isCut() ? "porte-lame" : "porte-stylo"; }
+function toolWord() { return isCut() ? "lame" : "stylo"; }
+function zWord(up) { return isCut() ? (up ? "haute" : "basse") : (up ? "haut" : "bas"); }
 
 // ------------------------------------------------------------------ Felder
 function helpBtn(key, title, lblEl) {
-  return h("button", { cls: "help", text: "?", title: "Erklärung anzeigen", type: "button", on: { click: function () {
+  return h("button", { cls: "help", text: "?", title: "Afficher l'explication", "aria-label": "Aide", type: "button", on: { click: function () {
     var k = (isCut() && TIPS[key + "_cut"]) ? key + "_cut" : key;
     info(lblEl ? cleanTitle(lblEl.textContent) : title, TIPS[k] || "");
   } } });
@@ -1862,117 +1908,134 @@ function rowChk(g, text, key, val, help) {
 function btn(text, fn, cls) { return h("button", { text: text, type: "button", cls: cls || "", on: { click: fn } }); }
 
 // ------------------------------------------------------------------ Oberflaeche
-var PAPER_PRESETS = [[105, 148], [148, 105], [148, 210], [210, 148], [176, 250], [200, 200]];
-var PAPER_CUSTOM = 6;
+// Profils machine. Dimensions = valeurs de départ, à vérifier sur la machine.
+// flavor : "bambu" (G-code d'origine), "marlin" (M84 S0 entre les parties), "klipper" (SET_IDLE_TIMEOUT).
+// fzMax : vitesse Z max raisonnable (mm/min), appliquée au changement de profil.
+var MACHINES = [
+  { id: "x2d",       name: "Bambu Lab X2D",              bed: [256, 256], flavor: "bambu",   fzMax: 1200 },
+  { id: "a1mini",    name: "Bambu Lab A1 mini",          bed: [180, 180], flavor: "bambu",   fzMax: 1200 },
+  { id: "ender5m",   name: "Creality Ender 5 (Marlin)",  bed: [220, 220], flavor: "marlin",  fzMax: 600 },
+  { id: "ender5k",   name: "Creality Ender 5 (Klipper)", bed: [220, 220], flavor: "klipper", fzMax: 600 },
+  { id: "disco200",  name: "Dagoma DiscoEasy 200",       bed: [200, 200], flavor: "marlin",  fzMax: 300 },
+  { id: "marlin",    name: "Autre machine Marlin",       bed: null,       flavor: "marlin",  fzMax: 0 },
+  { id: "klipper",   name: "Autre machine Klipper",      bed: null,       flavor: "klipper", fzMax: 0 }
+];
+var MACHINE_DEFAULT = 1;   // A1 mini
+function machine() { return MACHINES[clamp(U.machine.get(), 0, MACHINES.length - 1)]; }
+
+var PAPER_PRESETS = [[105, 148], [148, 105], [148, 210], [210, 148], [176, 250], [150, 150], [200, 200]];
+var PAPER_CUSTOM = 7;
 
 function buildUi() {
   var L = $("colL"), R = $("colR");
 
   // ===== Linke Spalte =====
-  var g1 = group(L, "Design (SVG)");
+  var g1 = group(L, "Motif (SVG)");
   g1.appendChild(h("div", { cls: "btnrow" }, [
-    btn("SVG laden …", function () { $("fileIn").click(); }),
-    btn("Anleitung …", function () { dialog({ title: (isCut() ? "Anleitung Schneiden – " : "Anleitung – ") + "Stiftplotter " + VERSION, text: isCut() ? TEXTS.guideCut : GUIDE, big: true, buttons: [{ label: "Schließen", value: true, primary: true, focus: true }], cancelValue: true }); }),
-    helpBtn("svg", "Design (SVG)")
+    btn("Charger un SVG …", function () { $("fileIn").click(); }),
+    btn("Guide …", function () { dialog({ title: (isCut() ? "Guide découpe – " : "Guide – ") + "Stiftplotter " + VERSION, text: isCut() ? TEXTS.guideCut : GUIDE, big: true, buttons: [{ label: "Fermer", value: true, primary: true, focus: true }], cancelValue: true }); }),
+    helpBtn("svg", "Motif (SVG)")
   ]));
-  U.lblSvg = h("div", { cls: "infotxt", text: "Kein Design geladen.", style: "min-height:50px" });
+  U.lblSvg = h("div", { cls: "infotxt", text: "Aucun motif chargé.", style: "min-height:50px" });
   g1.appendChild(U.lblSvg);
 
-  var g3 = group(L, "Größe und Ausrichtung");
-  U.width = rowNum(g3, "Breite [mm]", null, "width", 1, 1000, 1, 1, 100);
-  U.lblHeight = h("span", { text: "Höhe: –" });
-  U.width.el.parentNode && 0;
+  var g3 = group(L, "Taille et orientation");
+  U.width = rowNum(g3, "Largeur [mm]", null, "width", 1, 1000, 1, 1, 100);
+  U.lblHeight = h("span", { text: "Hauteur : –" });
   var rw = g3.lastChild; rw.querySelector(".ctl").appendChild(U.lblHeight);
-  U.rot = rowNum(g3, "Drehung [°]", null, "rot", -360, 360, 1, 1, 0);
+  U.rot = rowNum(g3, "Rotation [°]", null, "rot", -360, 360, 1, 1, 0);
   var rr = g3.lastChild.querySelector(".ctl");
   rr.appendChild(btn("−90°", function () { rotate(-90); }));
   rr.appendChild(btn("+90°", function () { rotate(90); }));
-  var off = rowNum2(g3, "Versatz rechts, oben [mm]", null, null, "off", -1000, 1000, 2, 0.5, 0, 0);
+  var off = rowNum2(g3, "Décalage droite, haut [mm]", null, null, "off", -1000, 1000, 2, 0.5, 0, 0);
   U.offU = off[0]; U.offV = off[1];
-  U.mirror = rowChk(g3, "Spiegeln", null, false, "mirror");
-  U.clip = rowChk(g3, "Am Papierrand zuschneiden", "clip", true, "clip");
-  g3.appendChild(h("div", { cls: "btnrow" }, [btn("Zentrieren", centerDesign), btn("Einpassen", fitDesign)]));
+  U.mirror = rowChk(g3, "Miroir", null, false, "mirror");
+  U.clip = rowChk(g3, "Couper au bord de la feuille", "clip", true, "clip");
+  g3.appendChild(h("div", { cls: "btnrow" }, [btn("Centrer", centerDesign), btn("Ajuster", fitDesign)]));
 
-  var g4 = group(L, "Zeichenstil");
+  var g4 = group(L, "Style de tracé");
   U.gStyle = g4;
-  U.style = rowSel(g4, "Zeichenart", "style", "style", ["Nur Außenlinie", "Schraffiert", "Konturfüllung (folgt dem Rand)"], 1);
+  U.style = rowSel(g4, "Style", "style", "style", ["Contour seul", "Hachuré", "Remplissage par contours"], 1);
   U.style.onchange = function () { updateStyleEnabled(); paramChanged(); };
-  U.angle = rowNum(g4, "Schraffur-Winkel [°]", "angle", "angle", -180, 180, 1, 5, 45);
-  U.spacing = rowNum(g4, "Linienabstand [mm]", "spacing", "spacing", 0.1, 10, 2, 0.1, 1.2);
-  U.cross = rowChk(g4, "Kreuzschraffur", "cross", false, "cross");
-  U.thick = rowNum(g4, "Dicke ändern [mm]", "thick", "thick", -2, 3, 2, 0.05, 0);
+  U.angle = rowNum(g4, "Angle des hachures [°]", "angle", "angle", -180, 180, 1, 5, 45);
+  U.spacing = rowNum(g4, "Écart des lignes [mm]", "spacing", "spacing", 0.1, 10, 2, 0.1, 1.2);
+  U.cross = rowChk(g4, "Hachures croisées", "cross", false, "cross");
+  U.thick = rowNum(g4, "Épaisseur [mm]", "thick", "thick", -2, 3, 2, 0.05, 0);
 
-  var gc = group(L, "Schneiden (Schleppmesser)");
+  var gc = group(L, "Découpe (lame traînante)");
   U.gCut = gc;
-  gc.appendChild(h("div", { cls: "infotxt", style: "margin-bottom:6px", text: "Es werden nur die Konturen des SVG geschnitten (Löcher inklusive, keine Füllung). Innenkonturen zuerst, der Außenrand zuletzt." }));
-  U.knife = rowNum(gc, "Klingenversatz [mm]", "knife", "knife", 0, 3, 2, 0.05, 0.5);
-  U.cornerAng = rowNum(gc, "Eckenwinkel [°]", "cornerang", "cornerang", 5, 90, 0, 5, 25);
-  U.overcut = rowNum(gc, "Überschnitt [mm]", "overcut", "overcut", 0, 10, 1, 0.5, 1);
+  gc.appendChild(h("div", { cls: "infotxt", style: "margin-bottom:6px", text: "Seuls les contours du SVG sont coupés (trous compris, pas de remplissage). Contours intérieurs d'abord, contour extérieur en dernier." }));
+  U.knife = rowNum(gc, "Déport de lame [mm]", "knife", "knife", 0, 3, 2, 0.05, 0.5);
+  U.cornerAng = rowNum(gc, "Angle d'angle [°]", "cornerang", "cornerang", 5, 90, 0, 5, 25);
+  U.overcut = rowNum(gc, "Surcoupe [mm]", "overcut", "overcut", 0, 10, 1, 0.5, 1);
 
   // ===== Rechte Spalte =====
-  var g2 = group(R, "Papier und Druckbett");
-  var bed = rowNum2(g2, "Druckbett X × Y [mm]", "bedx", "bedy", "bed", 50, 1000, 0, 1, 256, 256);
+  var g2 = group(R, "Machine, feuille et plateau");
+  U.machine = rowSel(g2, "Machine", "machine", "machine", MACHINES.map(function (x) { return x.name; }), MACHINE_DEFAULT);
+  U.machine.onchange = machineChanged;
+  var bed = rowNum2(g2, "Plateau X × Y [mm]", "bedx", "bedy", "bed", 50, 1000, 0, 1, 180, 180);
   U.bedX = bed[0]; U.bedY = bed[1];
-  var pap = rowNum2(g2, "Papier Breite × Höhe [mm]", "paperw", "paperh", "paper", 10, 1000, 1, 1, 148, 210);
+  var pap = rowNum2(g2, "Feuille largeur × hauteur [mm]", "paperw", "paperh", "paper", 10, 1000, 1, 1, 105, 148);
   U.paperW = pap[0]; U.paperH = pap[1];
-  U.preset = rowSel(g2, "Papierformat", "preset", null,
-    ["A6 hoch (105 × 148)", "A6 quer (148 × 105)", "A5 hoch (148 × 210)", "A5 quer (210 × 148)", "B5 hoch (176 × 250)", "Quadrat (200 × 200)", "Eigene Größe"], 2);
+  U.preset = rowSel(g2, "Format", "preset", null,
+    ["A6 portrait (105 × 148)", "A6 paysage (148 × 105)", "A5 portrait (148 × 210)", "A5 paysage (210 × 148)", "B5 portrait (176 × 250)", "Carré (150 × 150)", "Carré (200 × 200)", "Format perso"], 0);
   U.preset.onchange = presetChanged;
   U.paperW.onchange = customPaper; U.paperH.onchange = customPaper;
-  var cor = rowNum2(g2, "Papier-Ecke links unten X, Y [mm]", "px", "py", "corner", 0, 1000, 1, 1, 20, 20);
+  var cor = rowNum2(g2, "Coin bas gauche X, Y [mm]", "px", "py", "corner", 0, 1000, 1, 1, 37.5, 16);
   U.px = cor[0]; U.py = cor[1];
-  U.margin = rowNum(g2, "Rand [mm]", "margin", "margin", 0, 100, 1, 1, 8);
+  U.margin = rowNum(g2, "Marge [mm]", "margin", "margin", 0, 100, 1, 1, 8);
+  g2.appendChild(h("div", { cls: "btnrow tight" }, [btn("Centrer la feuille sur le plateau", function () { centerPaper(true); })]));
 
-  var g5 = group(R, "Stift und Maschine");
+  var g5 = group(R, "Stylo et vitesses");
   U.legMach = g5.querySelector("legend");
-  U.profile = rowSel(g5, "Stiftprofil", "profile", "profile", ["Fineliner", "Bleistift", "Eigene Werte"], 0);
+  U.profile = rowSel(g5, "Profil de stylo", "profile", "profile", ["Feutre fin", "Crayon", "Valeurs perso"], 0);
   U.profile.onchange = profileChanged;
-  U.btnMach = btn("Einstellungen anzeigen (Geschwindigkeit, Homing)", toggleMach);
+  U.btnMach = btn("Afficher les réglages (vitesses, homing)", toggleMach);
   U.btnMach.className = "wide";
   g5.appendChild(h("div", { style: "margin:4px 0 6px" }, [U.btnMach]));
   U.mach = h("div", { style: "display:none" });
   g5.appendChild(U.mach);
-  U.fDraw = rowNum(U.mach, "Zeichnen [mm/min]", "fdraw", "fdraw", 100, 20000, 0, 100, 1200);
-  U.accel = rowNum(U.mach, "Beschleunigung [mm/s²]", "accel", "accel", 0, 20000, 0, 100, 800);
-  U.fTravel = rowNum(U.mach, "Leerfahrt [mm/min]", "ftravel", "ftravel", 500, 30000, 0, 500, 6000);
-  U.fZ = rowNum(U.mach, "Z-Geschwindigkeit [mm/min]", "fz", "fz", 100, 6000, 0, 100, 1200);
-  U.fLand = rowNum(U.mach, "Absetzen langsam [mm/min]", "fland", "fland", 50, 3000, 0, 50, 600);
+  U.fDraw = rowNum(U.mach, "Tracé [mm/min]", "fdraw", "fdraw", 100, 20000, 0, 100, 1200);
+  U.accel = rowNum(U.mach, "Accélération [mm/s²]", "accel", "accel", 0, 20000, 0, 100, 800);
+  U.fTravel = rowNum(U.mach, "Déplacement [mm/min]", "ftravel", "ftravel", 500, 30000, 0, 500, 6000);
+  U.fZ = rowNum(U.mach, "Vitesse Z [mm/min]", "fz", "fz", 100, 6000, 0, 100, 1200);
+  U.fLand = rowNum(U.mach, "Pose lente [mm/min]", "fland", "fland", 50, 3000, 0, 50, 600);
   U.fDraw.onchange = customProfile; U.accel.onchange = customProfile; U.fLand.onchange = customProfile;
-  U.home = rowChk(U.mach, "G28 (Homing) am Anfang", "home", true, "home");
-  U.pause = rowChk(U.mach, "Zwei Dateien: Homing getrennt (Stifthalter danach anbringen)", "pause", true, "pause");
+  U.home = rowChk(U.mach, "G28 (homing) au début", "home", true, "home");
+  U.pause = rowChk(U.mach, "Deux fichiers : homing séparé (porte-stylo monté ensuite)", "pause", true, "pause");
 
-  var g6 = group(R, "Erzeugen und Speichern");
+  var g6 = group(R, "Générer et enregistrer");
   U.lblInfo = h("div", { cls: "infotxt", style: "min-height:62px" });
   U.lblWarn = h("div", { cls: "warntxt" });
   g6.appendChild(U.lblInfo); g6.appendChild(U.lblWarn);
-  U.zTitle = h("p", { cls: "ttl", text: "Z-Höhen – vor dem Speichern prüfen" });
+  U.zTitle = h("p", { cls: "ttl", text: "Hauteurs Z – à vérifier avant d'enregistrer" });
   var zb = h("div", { cls: "zbox" }, [U.zTitle]);
-  U.zUp = rowNum(zb, "Z Stift oben [mm]", "zup", "zup", -10, 300, 2, 0.1, 15);
-  U.zDown = rowNum(zb, "Z Stift unten [mm]", "zdown", "zdown", -10, 300, 2, 0.05, 10);
+  U.zUp = rowNum(zb, "Z stylo haut [mm]", "zup", "zup", -10, 300, 2, 0.1, 15);
+  U.zDown = rowNum(zb, "Z stylo bas [mm]", "zdown", "zdown", -10, 300, 2, 0.05, 10);
   g6.appendChild(zb);
-  U.btnSave = btn("G-Code speichern …", saveGcode, "primary wide");
+  U.btnSave = btn("Enregistrer le G-code …", saveGcode, "primary wide");
   U.btnSave.style.padding = "9px 10px";
   g6.appendChild(U.btnSave);
 
   // Simulationsleiste
   var sb = $("simbar");
-  U.btnPlay = btn("Simulation starten", simToggle);
+  U.btnPlay = btn("Lancer la simulation", simToggle);
   U.btnPlay.style.minWidth = "140px";
-  U.btnEnd = btn("Ende", simEnd);
-  U.btnEnd.title = "Simulation beenden und das fertige Bild zeigen";
-  U.trk = h("input", { type: "range", min: "0", max: "1000", value: "0", step: "1" });
+  U.btnEnd = btn("Fin", simEnd);
+  U.btnEnd.title = "Arrêter la simulation et afficher le dessin complet";
+  U.trk = h("input", { type: "range", min: "0", max: "1000", value: "0", step: "1", "aria-label": "Position dans la simulation" });
   U.trk.addEventListener("input", simScrub);
   U.speed = h("select");
-  [5, 20, 60, 200, 600, 2000].forEach(function (v, i) { U.speed.appendChild(h("option", { value: String(v), text: "Tempo " + v + "×" })); });
+  [5, 20, 60, 200, 600, 2000].forEach(function (v, i) { U.speed.appendChild(h("option", { value: String(v), text: "Vitesse " + v + "×" })); });
   U.speed.selectedIndex = 2;
   U.simTime = h("span", { id: "simTime", text: "–" });
-  [U.btnPlay, U.btnEnd, U.trk, U.speed, U.simTime, helpBtn("sim", "Zeichen-Simulation")].forEach(function (x) { sb.appendChild(x); });
+  [U.btnPlay, U.btnEnd, U.trk, U.speed, U.simTime, helpBtn("sim", "Simulation du tracé")].forEach(function (x) { sb.appendChild(x); });
 }
 
 function toggleMach() {
   var show = U.mach.style.display === "none";
   U.mach.style.display = show ? "block" : "none";
-  U.btnMach.textContent = show ? "Einstellungen verbergen" : "Einstellungen anzeigen (Geschwindigkeit, Homing)";
+  U.btnMach.textContent = show ? "Masquer les réglages" : "Afficher les réglages (vitesses, homing)";
 }
 
 // ------------------------------------------------------------------ Einstellungen merken (nur im Browser)
@@ -1982,11 +2045,19 @@ var MODE_DEFAULTS = {
   cut:  { zup: 15, zdown: 10, fdraw: 1500, accel: 500, ftravel: 6000, fz: 1200, fland: 300, profile: 0, home: true, pause: true }
 };
 var PROFILE_ITEMS = {
-  draw: ["Fineliner", "Bleistift", "Eigene Werte"],
-  cut: ["Vinylfolie (Startwerte)", "Papier / dünne Folie (Startwerte)", "Eigene Werte"]
+  draw: ["Feutre fin", "Crayon", "Valeurs perso"],
+  cut: ["Vinyle (valeurs de départ)", "Papier / film fin (valeurs de départ)", "Valeurs perso"]
 };
 function readStore() {
-  try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {}; } catch (e) { return {}; }
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw === null) {   // première visite de la version FR : on reprend les réglages de la version allemande
+      var old = JSON.parse(localStorage.getItem(OLD_STORE_KEY) || "null");
+      if (old && typeof old === "object") { old.machine = 0; return old; }   // l'ancienne version visait la X2D
+      return {};
+    }
+    return JSON.parse(raw) || {};
+  } catch (e) { return {}; }
 }
 function loadSettings() {
   var o = readStore();
@@ -2012,7 +2083,7 @@ function saveSettings() {
     o[kk] = f.kind === "num" ? f.get() : (f.kind === "chk" ? (f.get() ? 1 : 0) : f.get());
   }
   o.lastMode = mode;
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) { /* z. B. privater Modus: egal */ }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) { /* navigation privée, etc. : sans importance */ }
 }
 function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(saveSettings, 400); }
 
@@ -2035,28 +2106,28 @@ function refreshModeUi() {
   var c = isCut();
   U.gStyle.style.display = c ? "none" : "";
   U.gCut.style.display = c ? "" : "none";
-  U.legMach.textContent = c ? "Klinge und Maschine" : "Stift und Maschine";
-  U.profile.lbl.textContent = c ? "Schneidprofil" : "Stiftprofil";
-  U.zTitle.textContent = "Z-Höhen – vor dem Speichern prüfen";
-  U.zUp.lbl.textContent = "Z " + toolWord() + " oben [mm]";
-  U.zDown.lbl.textContent = "Z " + toolWord() + " unten [mm]";
-  U.btnSave.textContent = c ? "Schnitt-G-Code speichern …" : "G-Code speichern …";
-  U.pause.label.lastChild.textContent = "Zwei Dateien: Homing getrennt (" + holder() + " danach anbringen)";
-  if (U.modeLabel) U.modeLabel.textContent = c ? "Modus: Schneiden" : "Modus: Zeichnen";
+  U.legMach.textContent = c ? "Lame et vitesses" : "Stylo et vitesses";
+  U.profile.lbl.textContent = c ? "Profil de découpe" : "Profil de stylo";
+  U.zTitle.textContent = "Hauteurs Z – à vérifier avant d'enregistrer";
+  U.zUp.lbl.textContent = "Z " + toolWord() + " " + zWord(true) + " [mm]";
+  U.zDown.lbl.textContent = "Z " + toolWord() + " " + zWord(false) + " [mm]";
+  U.btnSave.textContent = c ? "Enregistrer le G-code de découpe …" : "Enregistrer le G-code …";
+  U.pause.label.lastChild.textContent = "Deux fichiers : homing séparé (" + holder() + " monté ensuite)";
+  if (U.modeLabel) U.modeLabel.textContent = c ? "Mode : Découpe" : "Mode : Dessin";
   updateStyleEnabled();
 }
 function chooseMode(allowCancel) {
   var last = mode;
   var btns = [
-    { label: "Zeichnen (Stift)", value: "draw", primary: last !== "cut", focus: last !== "cut" },
-    { label: "Schneiden (Schleppmesser)", value: "cut", primary: last === "cut", focus: last === "cut" }
+    { label: "Dessiner (stylo)", value: "draw", primary: last !== "cut", focus: last !== "cut" },
+    { label: "Découper (lame traînante)", value: "cut", primary: last === "cut", focus: last === "cut" }
   ];
-  if (allowCancel) btns.push({ label: "Abbrechen", value: null });
+  if (allowCancel) btns.push({ label: "Annuler", value: null });
   return dialog({
-    title: "Was möchtest du tun?",
-    text: "Zeichnen: Ein Stift im Stifthalter zeichnet das Design auf Papier. Füllung per Schraffur oder Konturfüllung möglich.\n\n" +
-          "Schneiden: Ein Schleppmesser im Klingenhalter schneidet die Konturen des Designs aus, z. B. Aufkleber aus Folie. Nur Linien, keine Füllung.\n\n" +
-          "Beide Modi laufen auf eigene Gefahr. Bitte vorher den Haftungsausschluss und die Sicherheitshinweise lesen.",
+    title: "Que veux-tu faire ?",
+    text: "Dessiner : un stylo dans le porte-stylo trace le motif sur papier. Remplissage possible par hachures ou par contours.\n\n" +
+          "Découper : une lame traînante dans le porte-lame découpe les contours du motif, par ex. des autocollants en vinyle. Lignes uniquement, pas de remplissage.\n\n" +
+          "Les deux modes s'utilisent à tes risques. Lis d'abord l'avertissement et les consignes de sécurité (README).",
     buttons: btns, noEsc: !allowCancel, cancelValue: null
   });
 }
@@ -2081,7 +2152,8 @@ function readMachine() {
   return {
     zUp: U.zUp.get(), zDown: U.zDown.get(), fDraw: U.fDraw.get(), fTravel: U.fTravel.get(),
     fZ: U.fZ.get(), fLand: U.fLand.get(), accel: U.accel.get(),
-    bedX: U.bedX.get(), bedY: U.bedY.get(), home: U.home.get(), pause: U.pause.get(), cut: isCut()
+    bedX: U.bedX.get(), bedY: U.bedY.get(), home: U.home.get(), pause: U.pause.get(), cut: isCut(),
+    machine: { name: machine().name, flavor: machine().flavor }
   };
 }
 
@@ -2107,13 +2179,44 @@ function updateShift() {
   prev.setShift(U.offU.get() - resultParams.offU, U.offV.get() - resultParams.offV);
 }
 function updateHeightLabel() {
-  U.lblHeight.textContent = design ? "Höhe: " + fmt(U.width.get() * design.h / design.w, 1) + " mm" : "Höhe: –";
+  U.lblHeight.textContent = design ? "Hauteur : " + fmt(U.width.get() * design.h / design.w, 1) + " mm" : "Hauteur : –";
 }
 function updateStyleEnabled() {
   var s = U.style.get();
   U.angle.el.disabled = s !== 1;
   U.cross.el.disabled = s !== 1;
   U.spacing.el.disabled = s < 1;
+}
+function paperFits() {
+  return U.paperW.get() <= U.bedX.get() + 0.01 && U.paperH.get() <= U.bedY.get() + 0.01;
+}
+function centerPaper(explicit) {
+  if (!paperFits()) {
+    if (explicit) info("Stiftplotter", "La feuille (" + fmt(U.paperW.get(), 0) + " × " + fmt(U.paperH.get(), 0) + " mm) est plus grande que le plateau (" + fmt(U.bedX.get(), 0) + " × " + fmt(U.bedY.get(), 0) + " mm). Choisis un format plus petit.");
+    return;
+  }
+  var was = updating;
+  updating = true;
+  U.px.set((U.bedX.get() - U.paperW.get()) / 2);
+  U.py.set((U.bedY.get() - U.paperH.get()) / 2);
+  updating = was;
+  if (!was) paramChanged();
+}
+function updateMachineTag() {
+  if (U.machTag) U.machTag.textContent = machine().name;
+}
+function machineChanged() {
+  if (updating) return;
+  var mc = machine();
+  updating = true;
+  if (mc.bed) { U.bedX.set(mc.bed[0]); U.bedY.set(mc.bed[1]); }
+  if (mc.fzMax > 0 && U.fZ.get() > mc.fzMax) U.fZ.set(mc.fzMax);
+  if (U.fLand.get() > U.fZ.get()) U.fLand.set(U.fZ.get());
+  updating = false;
+  centerPaper(false);
+  updateMachineTag();
+  paramChanged();
+  if (design) fitDesign();
 }
 function presetChanged() {
   if (updating) return;
@@ -2122,6 +2225,8 @@ function presetChanged() {
     updating = true;
     U.paperW.set(PAPER_PRESETS[i][0]); U.paperH.set(PAPER_PRESETS[i][1]);
     updating = false;
+    // on garde le coin choisi ; on ne recentre que si le nouveau format déborderait du plateau
+    if (U.px.get() + U.paperW.get() > U.bedX.get() + 0.01 || U.py.get() + U.paperH.get() > U.bedY.get() + 0.01) centerPaper(false);
   }
   paramChanged();
 }
@@ -2155,7 +2260,7 @@ function loadSvgText(text, fileName) {
   try {
     var d = SvgLoader.load(text);
     design = d;
-    designName = fileName.replace(/\.[^.]*$/, "").replace(/[\\\/:*?"<>|]+/g, "_") || "Design";
+    designName = fileName.replace(/\.[^.]*$/, "").replace(/[\\\/:*?"<>|]+/g, "_") || "Motif";
     result = null; resultParams = null;
     simPause();
     prev.setResult(null, null);
@@ -2165,24 +2270,24 @@ function loadSvgText(text, fileName) {
     U.offU.set(0); U.offV.set(0); U.rot.set(0);
     U.mirror.set(false);
     updating = false;
-    U.lblSvg.textContent = fileName + "\nGröße im SVG: " + fmt(d.w, 2) + " × " + fmt(d.h, 2) + " Einheiten\n" +
-      d.fillCount + " Füllungen · " + d.strokeCount + " Strichlinien · " + d.eraseCount + " Aussparungen";
-    setStatus("SVG geladen: " + fileName + " (" + d.shapes.length + " Formen, " + d.pointCount + " Punkte)");
+    U.lblSvg.textContent = fileName + "\nTaille dans le SVG : " + fmt(d.w, 2) + " × " + fmt(d.h, 2) + " unités\n" +
+      d.fillCount + " remplissages · " + d.strokeCount + " traits · " + d.eraseCount + " réserves";
+    setStatus("SVG chargé : " + fileName + " (" + d.shapes.length + " formes, " + d.pointCount + " points)");
     fitDesign();
-    if (d.warnings.length > 0) info("Hinweise zur SVG-Datei", d.warnings.join("\n\n"));
+    if (d.warnings.length > 0) info("Remarques sur le fichier SVG", d.warnings.join("\n\n"));
   } catch (ex) {
-    info("Stiftplotter", "Die SVG-Datei konnte nicht geladen werden:\n\n" + ex.message);
+    info("Stiftplotter", "Impossible de charger le fichier SVG :\n\n" + ex.message);
   }
 }
 function loadFile(file) {
   if (!file) return;
   if (!/\.svg$/i.test(file.name) && file.type !== "image/svg+xml") {
-    info("Stiftplotter", "Bitte eine SVG-Datei (.svg) wählen.");
+    info("Stiftplotter", "Choisis un fichier SVG (.svg).");
     return;
   }
   var rd = new FileReader();
   rd.onload = function () { loadSvgText(String(rd.result), file.name); };
-  rd.onerror = function () { info("Stiftplotter", "Die Datei konnte nicht gelesen werden."); };
+  rd.onerror = function () { info("Stiftplotter", "Impossible de lire le fichier."); };
   rd.readAsText(file);
 }
 
@@ -2236,12 +2341,12 @@ function startCompute() {
   if (worker) { worker.terminate(); worker = null; }
   busy = true;
   var id = ++jobId, params = readParams(), d = design;
-  setStatusQuiet("Berechne …");
+  setStatusQuiet("Calcul en cours …");
   function done(res, err) {
     if (id !== jobId || d !== design) return;
     busy = false;
     if (worker) { worker.terminate(); worker = null; }
-    if (err) { setStatus("Fehler bei der Berechnung: " + err); return; }
+    if (err) { setStatus("Erreur de calcul : " + err); return; }
     result = res; resultParams = params;
     simPause();
     prev.setMotion(params.fDraw, params.fTravel, Engine.zTime(params.zUp, params.zDown, params.fZ, params.fLand), params.accel);
@@ -2249,12 +2354,12 @@ function startCompute() {
     updateSimUi();
     updateShift();
     updateInfo();
-    setStatus("Berechnet: " + res.paths.length + (isCut() ? " Schnitte, " : " Linien, ") + fmt(res.drawLen / 1000.0, 2) + (isCut() ? " m Schnittweg." : " m Zeichenweg."));
+    setStatus("Calculé : " + res.paths.length + (isCut() ? " découpes, " : " lignes, ") + fmt(res.drawLen / 1000.0, 2) + (isCut() ? " m de découpe." : " m de tracé.") + " Machine : " + machine().name + ".");
   }
   try {
     worker = new Worker(workerUrlFor());
     worker.onmessage = function (e) { done(e.data.result, e.data.error); };
-    worker.onerror = function (e) { done(null, e.message || "Worker-Fehler"); };
+    worker.onerror = function (e) { done(null, e.message || "erreur du Web Worker"); };
     worker.postMessage({ id: id, design: d, params: params });
   } catch (ex) {
     // Notfall ohne Worker: im Hauptthread rechnen
@@ -2266,29 +2371,29 @@ function startCompute() {
 
 function dur(sec) {
   var mins = Math.round(sec / 60.0);
-  if (mins < 1) return "unter 1 min";
+  if (mins < 1) return "moins d'1 min";
   if (mins < 60) return mins + " min";
   return Math.floor(mins / 60) + " h " + (mins % 60) + " min";
 }
 function updateInfo() {
   var warn = [];
-  if (U.zUp.get() <= U.zDown.get()) warn.push("„Z " + toolWord() + " oben“ muss größer sein als „Z " + toolWord() + " unten“.");
+  if (U.zUp.get() <= U.zDown.get()) warn.push("« Z " + toolWord() + " " + zWord(true) + " » doit être supérieur à « Z " + toolWord() + " " + zWord(false) + " ».");
   if (U.px.get() < 0 || U.py.get() < 0 || U.px.get() + U.paperW.get() > U.bedX.get() + 0.01 || U.py.get() + U.paperH.get() > U.bedY.get() + 0.01)
-    warn.push("Das Papier ragt über das Druckbett hinaus (rote Papierkante).");
-  if (!design) U.lblInfo.textContent = "Noch kein Design geladen.";
-  else if (!result) U.lblInfo.textContent = "Berechne …";
+    warn.push("La feuille dépasse du plateau (bord rouge). Essaie « Centrer la feuille sur le plateau » ou un format plus petit.");
+  if (!design) U.lblInfo.textContent = "Aucun motif chargé pour l'instant.";
+  else if (!result) U.lblInfo.textContent = "Calcul en cours …";
   else {
     if (isCut())
-      U.lblInfo.textContent = result.paths.length + " Schnitte (Konturen und Linien)\n" +
-        "Schnittweg " + fmt(result.drawLen / 1000.0, 2) + " m · Leerfahrten " + fmt(result.travelLen / 1000.0, 2) + " m · " + result.liftCount + " Mal Absetzen\n" +
-        "Dauer mindestens ca. " + dur(result.seconds) + " (real etwas länger)";
+      U.lblInfo.textContent = result.paths.length + " découpes (contours et lignes)\n" +
+        "Découpe " + fmt(result.drawLen / 1000.0, 2) + " m · déplacements " + fmt(result.travelLen / 1000.0, 2) + " m · " + result.liftCount + " poses\n" +
+        "Durée minimale estimée ≈ " + dur(result.seconds) + " (un peu plus en réel)";
     else
-    U.lblInfo.textContent = result.paths.length + " Linien (" + result.outlinePaths + " Konturen, " + result.hatchLines + " Füllung)\n" +
-      "Zeichenweg " + fmt(result.drawLen / 1000.0, 2) + " m · Leerfahrten " + fmt(result.travelLen / 1000.0, 2) + " m · " + result.liftCount + " Mal Absetzen\n" +
-      "Dauer mindestens ca. " + dur(result.seconds) + " (real etwas länger)";
-    if (result.paths.length === 0) warn.push(isCut() ? "Es wurden keine Schnitte erzeugt. Das Design liegt außerhalb des Papiers oder enthält keine Konturen." : "Es wurden keine Linien erzeugt. Zeichenstil prüfen oder Design liegt außerhalb des Papiers.");
-    if (result.outsideBed) warn.push("Teile der Zeichnung liegen außerhalb des Druckbetts.");
-    if (result.outsidePaper) warn.push("Teile der Zeichnung liegen außerhalb des Papiers (Zuschneiden einschalten oder verkleinern).");
+    U.lblInfo.textContent = result.paths.length + " lignes (" + result.outlinePaths + " contours, " + result.hatchLines + " remplissage)\n" +
+      "Tracé " + fmt(result.drawLen / 1000.0, 2) + " m · déplacements " + fmt(result.travelLen / 1000.0, 2) + " m · " + result.liftCount + " poses\n" +
+      "Durée minimale estimée ≈ " + dur(result.seconds) + " (un peu plus en réel)";
+    if (result.paths.length === 0) warn.push(isCut() ? "Aucune découpe générée. Le motif est hors de la feuille ou ne contient pas de contour." : "Aucune ligne générée. Vérifie le style de tracé, ou le motif est hors de la feuille.");
+    if (result.outsideBed) warn.push("Une partie du dessin sort du plateau.");
+    if (result.outsidePaper) warn.push("Une partie du dessin sort de la feuille (activer « Couper au bord » ou réduire).");
   }
   U.lblWarn.textContent = warn.join("\n");
 }
@@ -2306,44 +2411,45 @@ function download(name, text) {
 }
 function checkZ(m) {
   if (m.zUp <= m.zDown) {
-    return info("Stiftplotter", "„Z " + toolWord() + " oben“ muss größer sein als „Z " + toolWord() + " unten“.").then(function () { return false; });
+    return info("Stiftplotter", "« Z " + toolWord() + " " + zWord(true) + " » doit être supérieur à « Z " + toolWord() + " " + zWord(false) + " ».").then(function () { return false; });
   }
   if (m.zDown < 2.0) {
     return ask("Stiftplotter",
-      "„Z " + toolWord() + " unten“ ist nur " + fmt(m.zDown, 2) + " mm.\n\n" +
-      "Der " + (isCut() ? "Klingenhalter" : "Stift") + " ragt normalerweise mehrere Millimeter unter die Düse. Bei Z = 0 berührt die DÜSE das Bett – " + (isCut() ? "die Klinge würde dann ins Bett schneiden." : "der Stift würde dann ins Bett drücken.") + "\n\n" +
-      "Wurde der Wert geprüft? Trotzdem speichern?", true);
+      "« Z " + toolWord() + " " + zWord(false) + " » ne vaut que " + fmt(m.zDown, 2) + " mm.\n\n" +
+      (isCut() ? "Le porte-lame" : "Le stylo") + " dépasse normalement de plusieurs millimètres sous la buse. À Z = 0, c'est la BUSE qui touche le plateau : " + (isCut() ? "la lame entaillerait alors le plateau." : "le stylo serait alors écrasé contre le plateau.") + "\n\n" +
+      "As-tu vérifié cette valeur ? Enregistrer quand même ?", true);
   }
   return Promise.resolve(true);
 }
 function saveGcode() {
   if (!design || !result || result.paths.length === 0)
-    return info("Stiftplotter", "Es gibt noch nichts zu speichern. Bitte zuerst eine SVG-Datei laden.");
+    return info("Stiftplotter", "Rien à enregistrer pour l'instant. Charge d'abord un fichier SVG.");
   if (busy || computeTimer)
-    return info("Stiftplotter", "Die Berechnung läuft noch. Bitte einen Moment warten und erneut klicken.");
+    return info("Stiftplotter", "Le calcul est encore en cours. Patiente un instant et clique à nouveau.");
   var m = readMachine();
   var res = result;
   return checkZ(m).then(function (ok) {
     if (!ok) return;
-    return ask("Z-Höhen bestätigen",
-      "Bitte die beiden Z-Höhen bestätigen:\n\n" +
-      "Z " + toolWord() + " oben:   " + fmt(m.zUp, 2) + " mm   (" + toolWord() + " abgehoben, Leerfahrten)\n" +
-      "Z " + toolWord() + " unten:  " + fmt(m.zDown, 2) + " mm   (" + (isCut() ? "Klinge schneidet das Material" : "Stift berührt das Papier") + ")\n\n" +
-      "Sind beide Werte korrekt?", true).then(function (ok2) {
+    return ask("Confirmer les hauteurs Z",
+      "Machine : " + m.machine.name + "\n\n" +
+      "Confirme les deux hauteurs Z :\n\n" +
+      "Z " + toolWord() + " " + zWord(true) + " :   " + fmt(m.zUp, 2) + " mm   (" + toolWord() + " levé" + (isCut() ? "e" : "") + ", déplacements)\n" +
+      "Z " + toolWord() + " " + zWord(false) + " :  " + fmt(m.zDown, 2) + " mm   (" + (isCut() ? "la lame coupe le matériau" : "le stylo touche le papier") + ")\n\n" +
+      "Les deux valeurs sont-elles correctes ?", true).then(function (ok2) {
       if (!ok2) return;
-      var pre = isCut() ? ask("Schneiden – Sicherheitsprüfung",
-        "Bitte bestätigen:\n\n" +
-        "• Der Klingenhalter mit Klinge sitzt fest, die Klinge ragt nur wenig heraus.\n" +
-        "• Unter dem Material liegt eine Schneidunterlage oder Opferplatte, die Bauplatte ist geschützt.\n" +
-        "• Die Schnitttiefe wurde mit einem Probeschnitt geprüft.\n" +
-        "• Ich bleibe während des Schneidens am Drucker, die Hand am Stopp-Knopf.\n\n" +
-        "Ist alles erledigt?", true) : Promise.resolve(true);
+      var pre = isCut() ? ask("Découpe – vérification de sécurité",
+        "Confirme :\n\n" +
+        "• Le porte-lame est bien serré, la lame dépasse à peine.\n" +
+        "• Un tapis de découpe ou une plaque martyre est sous le matériau, le plateau est protégé.\n" +
+        "• La profondeur a été vérifiée par une découpe d'essai.\n" +
+        "• Je reste à côté de l'imprimante pendant la découpe, la main sur le bouton d'arrêt.\n\n" +
+        "Tout est fait ?", true) : Promise.resolve(true);
       return pre.then(function (okPre) {
       if (!okPre) return;
-      var p1 = res.outsideBed ? ask("Stiftplotter", "Teile der Zeichnung liegen außerhalb des Druckbetts und werden abgeschnitten.\n\nTrotzdem speichern?", true) : Promise.resolve(true);
+      var p1 = res.outsideBed ? ask("Stiftplotter", "Une partie du dessin sort du plateau et sera tronquée.\n\nEnregistrer quand même ?", true) : Promise.resolve(true);
       return p1.then(function (ok3) {
         if (!ok3) return;
-        var p2 = res.outsidePaper ? ask("Stiftplotter", "Teile der Zeichnung liegen außerhalb des Papiers. " + (isCut() ? "Die Klinge würde dort ins Bett schneiden." : "Der Stift würde dort aufs Bett zeichnen.") + "\n\nTrotzdem speichern?", true) : Promise.resolve(true);
+        var p2 = res.outsidePaper ? ask("Stiftplotter", "Une partie du dessin sort de la feuille. " + (isCut() ? "La lame entaillerait le plateau à cet endroit." : "Le stylo dessinerait sur le plateau à cet endroit.") + "\n\nEnregistrer quand même ?", true) : Promise.resolve(true);
         return p2.then(function (ok4) {
           if (!ok4) return;
           writeFiles(res, m);
@@ -2354,25 +2460,26 @@ function saveGcode() {
   });
 }
 function writeFiles(res, m) {
-  var name = designName + (isCut() ? "_Schnitt" : "");
+  var name = designName + (isCut() ? "_decoupe" : "");
   var text = Engine.gcodeWrite(res.paths, m, name, VERSION);
   var homing = (m.home && m.pause) ? Engine.gcodeHoming(m, name, VERSION) : null;
   if (homing === null) {
     download(name + ".gcode", text);
-    setStatus("G-Code erstellt: " + name + ".gcode");
-    info("Stiftplotter", "G-Code erstellt:\n" + name + ".gcode\n\nDer Browser legt die Datei in deinem Download-Ordner ab.");
+    setStatus("G-code créé : " + name + ".gcode");
+    info("Stiftplotter", "G-code créé :\n" + name + ".gcode\n\nLe navigateur l'enregistre dans ton dossier de téléchargements.");
     return;
   }
-  var f1 = name + "_Teil1_Homing.gcode", f2 = name + (isCut() ? "_Teil2_Schneiden.gcode" : "_Teil2_Zeichnen.gcode");
+  var f1 = name + "_Partie1_Homing.gcode", f2 = name + (isCut() ? "_Partie2_Decoupe.gcode" : "_Partie2_Dessin.gcode");
   download(f1, homing);
   setTimeout(function () { download(f2, text); }, 400);
-  setStatus("G-Code erstellt: " + f1 + " und " + f2);
+  setStatus("G-code créé : " + f1 + " et " + f2);
   dialog({
     title: "Stiftplotter",
-    text: "Zwei Dateien erstellt:\n\n1) " + f1 + "\n2) " + f2 + "\n\n" +
-      "Ablauf: Teil 1 starten (Homing, das Bett fährt 50 mm nach unten, der Kopf bleibt in XY stehen), noch OHNE " + holder() + ". Dann den " + holder() + " anbringen und Teil 2 starten, wenn du bereit bist.\n\n" +
-      "Fragt der Browser nach, ob mehrere Dateien geladen werden dürfen, bitte erlauben. Falls eine Datei fehlt, hier erneut laden:",
-    links: [{ label: f1 + " laden", fn: function () { download(f1, homing); } }, { label: f2 + " laden", fn: function () { download(f2, text); } }],
+    text: "Deux fichiers créés pour " + m.machine.name + " :\n\n1) " + f1 + "\n2) " + f2 + "\n\n" +
+      "Déroulé : lancer la Partie 1 (homing, Z remonte de 50 mm, la tête reste en place en XY), encore SANS " + holder() + ". Monter ensuite le " + holder() + " et lancer la Partie 2 quand tu es prêt.\n\n" +
+      (m.machine.flavor === "bambu" ? "" : "La Partie 1 garde les moteurs alimentés (" + (m.machine.flavor === "marlin" ? "M84 S0" : "SET_IDLE_TIMEOUT") + ") : ne pas les désactiver à la main entre les deux.\n\n") +
+      "Si le navigateur demande l'autorisation de télécharger plusieurs fichiers, accepte. S'il en manque un, retélécharge-le ici :",
+    links: [{ label: "Télécharger " + f1, fn: function () { download(f1, homing); } }, { label: "Télécharger " + f2, fn: function () { download(f2, text); } }],
     buttons: [{ label: "OK", value: true, primary: true, focus: true }], cancelValue: true
   });
 }
@@ -2386,6 +2493,7 @@ function Preview(canvas) {
   this.simOn = false; this.simT = 0; this.tl = null;
   this.simPath = null; this.simIdx = 0; this.simPartial = null;
   this.lay = { s: 1, ox: 0, oy: 0 };
+  this.full = null; this.raf = 0;
   var self = this, drag = null;
   canvas.addEventListener("pointerdown", function (e) {
     if (!self.paths || e.button !== 0) return;
@@ -2397,7 +2505,7 @@ function Preview(canvas) {
     if (!drag) { canvas.style.cursor = self.paths ? "grab" : "default"; return; }
     self.dragX = (e.clientX - drag.x) / self.lay.s;
     self.dragY = -(e.clientY - drag.y) / self.lay.s;
-    self.draw();
+    self.requestDraw();
   });
   function end(e) {
     if (!drag) return;
@@ -2409,13 +2517,28 @@ function Preview(canvas) {
   }
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
-  window.addEventListener("resize", function () { self.draw(); });
-  if (window.ResizeObserver) new ResizeObserver(function () { self.draw(); }).observe(canvas.parentNode);
+  if (window.ResizeObserver) new ResizeObserver(function () { self.requestDraw(); }).observe(canvas.parentNode);
+  else window.addEventListener("resize", function () { self.requestDraw(); });
 }
+// Un seul rendu par image d'écran, même si plusieurs événements arrivent (glisser, redimensionner).
+Preview.prototype.requestDraw = function () {
+  var self = this;
+  if (this.raf) return;
+  this.raf = requestAnimationFrame(function () { self.raf = 0; self.draw(); });
+};
 Preview.prototype.setShift = function (dx, dy) { this.sx = dx; this.sy = dy; this.draw(); };
 Preview.prototype.setMessage = function (m) { this.msg = m; this.draw(); };
 Preview.prototype.setResult = function (paths, frame) {
   this.paths = paths; this.frame = frame; this.tl = null; this.simOn = false; this.simT = 0;
+  this.full = null;
+  if (paths && typeof Path2D !== "undefined") {   // tracé complet construit une seule fois, réutilisé à chaque rendu
+    var pa = new Path2D();
+    for (var a = 0; a < paths.length; a++) {
+      var p = paths[a]; pa.moveTo(p[0].x, p[0].y);
+      for (var b = 1; b < p.length; b++) pa.lineTo(p[b].x, p[b].y);
+    }
+    this.full = pa;
+  }
   this.simPath = null; this.simIdx = 0; this.simPartial = null;
   this.sx = 0; this.sy = 0;
   this.draw();
@@ -2543,6 +2666,8 @@ Preview.prototype.draw = function () {
         for (var k = 1; k < this.simPartial.length; k++) c.lineTo(this.simPartial[k].x, this.simPartial[k].y);
         c.stroke();
       }
+    } else if (this.full) {
+      c.stroke(this.full);
     } else {
       c.beginPath();
       for (var a = 0; a < this.paths.length; a++) {
@@ -2561,7 +2686,7 @@ Preview.prototype.draw = function () {
   }
   if (this.msg || !design) {
     c.fillStyle = "#666"; c.font = "15px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-    c.fillText(this.msg || "SVG-Datei laden oder hierher ziehen", W / 2, H / 2);
+    c.fillText(this.msg || "Charge un fichier SVG ou glisse-le ici", W / 2, H / 2);
   }
 };
 
@@ -2572,7 +2697,7 @@ function mss(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 
 function updateSimUi() {
   var has = !!(prev.paths && prev.paths.length > 0);
   U.btnPlay.disabled = !has; U.btnEnd.disabled = !has; U.trk.disabled = !has;
-  U.btnPlay.textContent = simPlaying ? "Pause" : (prev.simOn && prev.simT > 0 && prev.simT < simTotal() ? "Weiter" : "Simulation starten");
+  U.btnPlay.textContent = simPlaying ? "Pause" : (prev.simOn && prev.simT > 0 && prev.simT < simTotal() ? "Reprendre" : "Lancer la simulation");
   var tot = has ? simTotal() : 0;
   U.simTime.textContent = has ? mss(prev.simOn ? prev.simT : tot) + " / " + mss(tot) : "–";
   U.trk.value = has ? String(prev.simOn && tot > 0 ? Math.round(prev.simT / tot * 1000) : 1000) : "0";
@@ -2620,8 +2745,10 @@ function simScrub() {
 function init() {
   buildUi();
   prev = new Preview($("cv"));
-  U.modeLabel = h("button", { type: "button", cls: "modebtn", text: "Modus: Zeichnen", title: "Zwischen Zeichnen und Schneiden wechseln", on: { click: function () { chooseMode(true).then(function (m) { if (m && m !== mode) applyMode(m); }); } } });
-  document.querySelector("header.top").appendChild(U.modeLabel);
+  U.machTag = h("span", { cls: "machtag", title: "Profil machine (modifiable dans « Machine, feuille et plateau »)" });
+  U.modeLabel = h("button", { type: "button", cls: "modebtn", text: "Mode : Dessin", title: "Basculer entre dessin et découpe", on: { click: function () { chooseMode(true).then(function (m) { if (m && m !== mode) applyMode(m); }); } } });
+  var hdr = document.querySelector("header.top");
+  hdr.appendChild(U.modeLabel); hdr.appendChild(U.machTag);
   loadSettings();
   updateStyleEnabled();
   updating = false;
@@ -2630,7 +2757,8 @@ function init() {
   updateInfo();
   updateSimUi();
   refreshModeUi();
-  applyMode("draw");   // beim Öffnen immer Zeichnen; Wechsel über den Modus-Knopf
+  applyMode("draw");   // toujours en mode Dessin à l'ouverture ; bascule via le bouton Mode
+  updateMachineTag();
   $("fileIn").addEventListener("change", function (e) { loadFile(e.target.files[0]); e.target.value = ""; });
   window.addEventListener("dragover", function (e) { e.preventDefault(); });
   window.addEventListener("drop", function (e) {

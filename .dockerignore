@@ -1,0 +1,4 @@
+.git
+*.gcode
+*.md
+!README.md

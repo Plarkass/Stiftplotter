@@ -1,104 +1,130 @@
-# Stiftplotter Bambulab X2D by addicted2create
+# Stiftplotter FR – traceur et découpe SVG pour imprimante 3D
 
-Ein kostenloses Browser-Werkzeug, das SVG-Dateien in G-Code umwandelt, damit ein 3D-Drucker (gedacht für den Bambu Lab X2D) mit einem Stifthalter als Zeichenplotter oder mit einem Schleppmesser als Schneideplotter arbeiten kann. Beim Start wählst du den Modus: **Zeichnen** oder **Schneiden**.
+Version française de [Stiftplotter](https://github.com/addicted2create/Stiftplotter) d'**addicted2create**, adaptée par Plarkass.
 
-Alles läuft lokal in deinem Browser. Es werden keine Dateien hochgeladen und keine Daten gesendet. Die letzten Einstellungen merkt sich der Browser nur auf deinem eigenen Rechner.
+Outil gratuit qui tourne dans le navigateur et convertit un fichier SVG en G-code. Avec un porte-stylo, l'imprimante 3D devient un traceur. Avec une lame traînante, elle découpe du vinyle. Au démarrage, on choisit le mode : **Dessin** ou **Découpe**.
 
-> **WICHTIG: Bitte zuerst den Abschnitt „Haftungsausschluss“ und die „Sicherheitshinweise“ lesen. Die Nutzung erfolgt ausschließlich auf eigene Gefahr.**
+Tout se passe localement dans ton navigateur : aucun fichier n'est envoyé, aucune donnée ne sort. Les derniers réglages sont mémorisés uniquement dans ton navigateur.
 
----
+> **IMPORTANT : lis d'abord les sections « Consignes de sécurité » et « Avertissement ». L'utilisation se fait entièrement à tes risques.**
 
-## Ablauf in 6 Schritten
+## Nouveautés de la version FR
 
-### 1. Stift im Stifthalter einrichten und Z-Wert ermitteln
-- Stifthalter am Druckkopf anbringen und den Stift so einsetzen, dass die Stiftspitze einige Millimeter tiefer sitzt als die Düsenspitze (am besten federnd geführt).
-- Papier flach und rutschfest auf dem Druckbett befestigen (Kreppband oder Magnete).
-- Den Kopf vorsichtig **von oben** in kleinen Schritten absenken, bis die Stiftspitze das Papier gerade berührt.
-- **Diesen Z-Wert notieren** („Z Stift unten“, Stift berührt das Papier). „Z Stift oben“ = dieser Wert + 3 bis 5 mm.
-- Nie ruckartig oder zu tief fahren: Stift, Halter, Düse und Bett können beschädigt werden.
+- **Interface entièrement en français** : libellés, aides « ? », guides, dialogues, messages du chargeur SVG et commentaires du G-code (en ASCII, sans accents, pour ne gêner aucun firmware).
+- **Profils machine** : Bambu Lab X2D, Bambu Lab A1 mini, Creality Ender 5 (Marlin ou Klipper), Dagoma DiscoEasy 200, plus « Autre Marlin » et « Autre Klipper ». Un profil règle la taille du plateau et plafonne la vitesse Z. Il ajoute aussi les commandes propres au firmware :
+  - **Marlin** : la Partie 1 envoie `M84 S0`, sinon Marlin coupe les moteurs après environ 2 minutes d'inactivité et la position prise au homing est perdue avant la Partie 2. La Partie 2 remet ensuite `M84 S120`.
+  - **Klipper** : même principe avec `SET_IDLE_TIMEOUT TIMEOUT=7200`, puis retour à 600 s.
+  - **Bambu** : G-code identique à l'original.
+- **Bouton « Centrer la feuille sur le plateau »**, et recentrage automatique au changement de machine ou si un nouveau format de feuille déborde. Nouveau format carré 150 × 150 (adapté à l'A1 mini).
+- **G-code environ 20 % plus léger** : l'avance F n'est réécrite que lorsqu'elle change, les zéros inutiles sont supprimés et les mouvements nuls ignorés. Le tracé reste identique au micromètre près.
+- **Aperçu plus fluide** sur les gros motifs : tracé mis en cache (`Path2D`) et un seul rendu par image pendant le glisser-déposer.
+- **Reprise des réglages** de la version allemande s'ils existent sur la même adresse (clé `stiftplotter-x2d-settings-v1`). Les nouveaux réglages sont stockés sous `stiftplotter-fr-settings-v1`.
+- **Déploiement conteneur** (nginx sans privilèges, en lecture seule) prêt pour Dockhand et Nginx Proxy Manager.
 
-### 2. Stifthalter wieder entfernen
-Das Homing darf **nicht** mit montiertem Stifthalter stattfinden, da der Kopf dabei das Bett anfährt und abtastet.
-
-### 3. G-Code mit dem Programm erstellen
-1. Die Seite öffnen und eine SVG-Datei laden (oder ins Fenster ziehen).
-2. Papier- und Druckbettgröße sowie die Lage der linken unteren Papierecke eintragen.
-3. Größe, Drehung, Versatz und Zeichenart wählen. In der Vorschau und mit der Simulation das Ergebnis prüfen.
-4. Die notierten Werte bei **Z Stift oben** und **Z Stift unten** (gelbes Feld) eintragen.
-5. „G-Code speichern …“ klicken, die beiden Z-Höhen bestätigen. Es werden zwei Dateien erzeugt:
-   - `…_Teil1_Homing.gcode`
-   - `…_Teil2_Zeichnen.gcode`
-6. Beide Dateien auf den Drucker bringen (je nach Gerät per USB-Stick, Netzwerk oder Bambu Studio). Je nach Drucker wird eine rohe `.gcode`-Datei eventuell nicht akzeptiert.
-
-### 4. Teil 1 ausführen (Homing, **ohne** Stifthalter)
-Teil 1 starten. Der Drucker referenziert sich, das Bett fährt anschließend ein Stück nach unten. Warten, bis der Vorgang beendet ist.
-
-### 5. Stifthalter montieren
-Stifthalter mit Stift anbringen, **ohne** den Kopf per Hand stark zu verschieben. Papier prüfen. Stift und Halter auf festen Sitz prüfen.
-
-### 6. Teil 2 ausführen (Zeichnen, **mit** Stifthalter)
-Teil 2 starten und **neben dem Drucker bleiben**, Finger am Stopp-Knopf. Beim ersten Mal zuerst eine kleine, einfache Zeichnung testen. Zeichnet der Stift nicht: „Z Stift unten“ in Schritten von 0,2 mm verringern. Drückt oder kratzt er: erhöhen.
+Dimensions des profils (valeurs de départ, **à vérifier sur ta machine**) : X2D 256 × 256, A1 mini 180 × 180, Ender 5 220 × 220, DiscoEasy 200 × 200.
 
 ---
 
-## Modus „Schneiden“ (Schleppmesser)
+## Déroulé en 6 étapes
 
-Im Schneidmodus werden nur die **Konturen** des SVG geschnitten (Löcher inklusive, keine Füllung). Innenkonturen werden zuerst geschnitten, der Außenrand zuletzt. Das Programm gleicht den Versatz der Klinge aus (Bögen an Ecken, Überschnitt bei geschlossenen Formen). Typischer Einsatz: Aufkleber aus Vinylfolie mit Trägerpapier („Kiss-Cut“: Folie ganz, Trägerpapier nicht durchschneiden).
+### 1. Installer le stylo et trouver la hauteur Z
+- Fixer le porte-stylo sur la tête et placer le stylo de sorte que sa pointe dépasse de quelques millimètres sous la buse (idéalement guidée par un ressort).
+- Fixer la feuille à plat sur le plateau, sans qu'elle puisse glisser (ruban de masquage ou aimants).
+- Descendre la tête prudemment **par le haut**, par petits pas, jusqu'à ce que la pointe touche juste le papier.
+- **Noter cette valeur Z** (« Z stylo bas », le stylo touche le papier). « Z stylo haut » = cette valeur + 3 à 5 mm.
+- Ne jamais descendre brusquement ou trop bas : stylo, support, buse et plateau peuvent être endommagés.
 
-Ablauf wie beim Zeichnen, mit diesen Unterschieden:
-1. Klinge in den Klingenhalter einsetzen (Klinge nur wenig herausstehen lassen) und den Halter am Druckkopf befestigen. Den Halter noch **nicht** für das Homing montiert lassen.
-2. Material plan und rutschfest auf eine **Schneidunterlage oder Opferplatte** legen. Die Bauplatte muss geschützt sein.
-3. Z-Wert („Z Klinge unten“) von oben in kleinen Schritten ermitteln und mit einem **Probeschnitt** auf einem Reststück prüfen. Folie ganz durch, Trägerpapier nicht.
-4. Klingenversatz, Eckenwinkel und Überschnitt bei Bedarf anpassen (Erklärung über das „?“).
-5. Text und Formen in Inkscape in Pfade umwandeln. Linienschriften (Hershey) sind zum Schneiden ungeeignet.
-6. G-Code speichern, Teil 1 (Homing) ohne Klingenhalter starten, dann den Klingenhalter montieren und Teil 2 (Schneiden) starten.
+### 2. Retirer le porte-stylo
+Le homing ne doit **pas** se faire avec le porte-stylo monté : la tête vient alors palper le plateau.
 
-Der Klingenhalter ist starr und gleicht keine Höhenunterschiede aus. Nur plan aufliegendes, dünnes Material schneiden (Folie, Papier).
+### 3. Générer le G-code
+1. Ouvrir la page, choisir la **machine** et charger un fichier SVG (ou le glisser dans la fenêtre).
+2. Saisir la taille de la feuille et la position de son coin inférieur gauche (ou « Centrer la feuille sur le plateau »).
+3. Choisir taille, rotation, décalage et style de tracé. Vérifier le résultat dans l'aperçu et avec la simulation.
+4. Reporter les valeurs notées dans **Z stylo haut** et **Z stylo bas** (cadre jaune).
+5. Cliquer sur « Enregistrer le G-code … » et confirmer les deux hauteurs Z. Deux fichiers sont créés :
+   - `…_Partie1_Homing.gcode`
+   - `…_Partie2_Dessin.gcode`
+6. Transférer les deux fichiers sur l'imprimante (clé USB, réseau, Bambu Studio, Mainsail/Fluidd…). Selon la machine, un fichier `.gcode` brut peut être refusé (Bambu : passer par un `.gcode.3mf`).
 
----
+### 4. Lancer la Partie 1 (homing, **sans** porte-stylo)
+L'imprimante prend son origine, puis Z remonte de 50 mm. Attendre la fin.
 
-## Sicherheitshinweise und Warnungen
+### 5. Monter le porte-stylo
+Monter le porte-stylo avec le stylo, **sans** déplacer la tête à la main. Vérifier la feuille, puis le serrage du stylo et du support.
 
-- **Nie unbeaufsichtigt laufen lassen.** Besonders beim ersten Durchlauf mit einer neuen Konfiguration anwesend bleiben und jederzeit stoppen können.
-- **Kollisionsgefahr:** Falsche Z-Werte, falsche Papier- oder Bettmaße oder ein falsch montierter Halter können dazu führen, dass der Stift, der Halter, die Düse, das Heizbett oder die Bauplatte beschädigt werden. Immer zuerst die Z-Werte vorsichtig von oben ermitteln und prüfen.
-- **Schneiden:** Die Klinge ist scharf, es besteht Schnittverletzungsgefahr beim Ein- und Ausbauen und beim Einstellen. Ein falscher Z-Wert kann die Klinge ins Heizbett oder die Bauplatte treiben. Immer eine Opferunterlage verwenden und Z von oben herantasten. Seitliche Schneidkräfte belasten den Druckkopf, deshalb niedrige Geschwindigkeit und Beschleunigung. Nur dünnes Material schneiden.
-- **Zweite Düse / Anbauteile:** Bei Druckern mit mehreren Düsen oder Werkzeugen darf nichts über Papier oder Stift schleifen.
-- **Düse und Bett bleiben kalt.** Der erzeugte G-Code enthält keine Heizbefehle. Prüfe das trotzdem selbst im G-Code und am Drucker. Bei heißer Düse oder heißem Bett besteht Verbrennungs- und Brandgefahr.
-- **Bewegliche Teile:** Nicht in den Arbeitsbereich greifen, solange der Drucker läuft. Quetsch- und Verletzungsgefahr. Haare, Kleidung und Schmuck fernhalten.
-- **Stifthalter sicher befestigen**, damit er sich während der Bewegung nicht löst und herunterfällt. Der Halter muss für den Drucker und die Last geeignet sein.
-- **Geschwindigkeit und Beschleunigung niedrig halten.** Hohe Werte erzeugen Vibrationen, schlechte Linien und Verschleiß. Am Drucker ein ruhiges Geschwindigkeitsprofil (Silent/Standard) wählen, da höhere Profile die Werte im G-Code überschreiben können.
-- **Keine Garantie für Funktion und Kompatibilität.** Ob dein Drucker rohe G-Code-Dateien annimmt, ob nach dem Homing die Position erhalten bleibt und ob das Verfahren mit deiner Firmware funktioniert, ist nicht zugesichert. Firmware-Updates können das Verhalten ändern.
-- **Garantie und Gewährleistung:** Der Einsatz eines Druckers abseits seiner vorgesehenen Verwendung kann Herstellergarantie und Gewährleistung beeinträchtigen. Das klärst du selbst mit dem Hersteller oder Händler.
-- **Fremde Inhalte:** Lade nur SVG-Dateien, an denen du die nötigen Rechte hast. Für die Inhalte, die du zeichnest, bist du selbst verantwortlich.
-- **Stromausfall, Papierstau, Fehlfunktionen:** Bei jeder Auffälligkeit (Geräusche, Rutschen, falsche Bewegungen) sofort stoppen und den Drucker ausschalten.
-- **Kinder und Tiere** vom laufenden Drucker fernhalten.
-- **Der erzeugte G-Code ist vor dem Start eigenverantwortlich zu prüfen.** Eine Simulation in der Vorschau ersetzt keine Kontrolle.
+### 6. Lancer la Partie 2 (dessin, **avec** porte-stylo)
+Lancer la Partie 2 et **rester à côté de l'imprimante**, le doigt sur le bouton d'arrêt. La première fois, tester un dessin petit et simple. Si le stylo n'écrit pas, diminuer « Z stylo bas » par pas de 0,2 mm. S'il appuie ou gratte, l'augmenter.
 
 ---
 
-## Haftungsausschluss (Nutzung auf eigene Gefahr)
+## Mode « Découpe » (lame traînante)
 
-1. **Keine Gewähr.** Dieses Programm und alle zugehörigen Inhalte (Software, Anleitung, Hinweise) werden unentgeltlich, „wie besehen“ („as is“) und ohne jede Zusicherung oder Gewährleistung bereitgestellt, weder ausdrücklich noch stillschweigend. Das gilt insbesondere für Richtigkeit, Vollständigkeit, Fehlerfreiheit, Eignung für einen bestimmten Zweck und Verfügbarkeit.
-2. **Nutzung auf eigene Gefahr.** Die Nutzung des Programms (Zeichnen und Schneiden), das Erzeugen, Übertragen und Ausführen von G-Code sowie jede Veränderung oder zweckfremde Verwendung eines 3D-Druckers erfolgen ausschließlich auf eigene Gefahr und eigenes Risiko. Du bist allein verantwortlich dafür, den G-Code zu prüfen, deinen Drucker sicher zu betreiben und alle Sicherheitsvorkehrungen zu treffen.
-3. **Haftungsbeschränkung.** Soweit gesetzlich zulässig, ist die Haftung des Autors für Schäden jeder Art ausgeschlossen, die aus der Nutzung oder Nichtnutzbarkeit des Programms oder der Anleitung entstehen. Dazu zählen insbesondere Schäden an Druckern, Zubehör, Stifthalter, Klingen und Klingenhalter, Werkstücken oder anderen Sachen, Datenverlust, Folgeschäden, entgangener Gewinn sowie Garantie- und Gewährleistungsverluste gegenüber Dritten.
-4. **Gesetzliche Grenzen.** Dieser Haftungsausschluss gilt nicht, soweit das Gesetz zwingend eine Haftung vorsieht, insbesondere nicht bei Vorsatz, bei grober Fahrlässigkeit, bei der Verletzung von Leben, Körper oder Gesundheit sowie bei zwingender Haftung nach dem Produkthaftungsgesetz. Bei der unentgeltlichen Überlassung gilt im Übrigen der gesetzlich vorgesehene Haftungsmaßstab.
-5. **Keine Beratung.** Die Hinweise sind allgemeine Erfahrungs- und Sicherheitshinweise und keine Fachberatung. Sie ersetzen weder die Bedienungsanleitung und Sicherheitshinweise des Druckerherstellers noch eigene Sorgfalt.
-6. **Keine Verbindung zum Hersteller.** Dies ist ein privates, inoffizielles Hobbyprojekt. Es steht in keiner Verbindung zu Bambu Lab und wird von diesem weder unterstützt noch geprüft. „Bambu Lab“, „X2D“ und weitere Produktnamen sind Marken ihrer jeweiligen Inhaber und werden nur zur Beschreibung der Kompatibilität genannt.
-7. **Eigene Verantwortung für Inhalte.** Für selbst geladene SVG-Dateien und die damit erzeugten Zeichnungen (z. B. Urheberrechte, Markenrechte) bist du selbst verantwortlich.
-8. **Salvatorische Klausel.** Sollte eine Bestimmung dieses Haftungsausschlusses ganz oder teilweise unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
+En mode découpe, seuls les **contours** du SVG sont coupés (trous compris, pas de remplissage). Les contours intérieurs passent d'abord, le contour extérieur en dernier. L'outil compense le déport de la lame (arcs aux angles, surcoupe sur les formes fermées). Usage typique : autocollants en vinyle sur papier support (« kiss-cut » : le film est coupé, pas le support).
 
-Mit der Nutzung des Programms erklärst du dich mit diesen Bedingungen einverstanden. Wenn du nicht einverstanden bist, nutze das Programm bitte nicht.
+Même déroulé que pour le dessin, avec ces différences :
+1. Insérer la lame dans le porte-lame (elle doit à peine dépasser) et fixer le support sur la tête. Ne **pas** le laisser monté pour le homing.
+2. Poser le matériau à plat et immobilisé sur un **tapis de découpe ou une plaque martyre**. Le plateau doit être protégé.
+3. Trouver « Z lame basse » par le haut, par petits pas, et la vérifier avec une **découpe d'essai** sur une chute : film traversé, support intact.
+4. Ajuster si besoin le déport de lame, l'angle d'angle et la surcoupe (explications via le « ? »).
+5. Convertir texte et formes en chemins dans Inkscape. Les polices monotrait (Hershey) ne conviennent pas à la découpe.
+6. Enregistrer le G-code, lancer la Partie 1 (homing) sans porte-lame, monter le porte-lame, puis lancer la Partie 2 (découpe).
+
+Le porte-lame est rigide et ne compense aucune différence de hauteur : ne couper que du matériau fin et bien à plat (film, papier).
 
 ---
 
-## Lizenz
+## Consignes de sécurité et avertissements
 
-MIT License
+- **Ne jamais laisser tourner sans surveillance.** Rester présent, surtout au premier passage avec une nouvelle configuration, et pouvoir arrêter à tout moment.
+- **Risque de collision :** une mauvaise valeur Z, de mauvaises dimensions de feuille ou de plateau, ou un support mal monté peuvent endommager le stylo, le support, la buse, le plateau chauffant ou la plaque. Toujours déterminer et vérifier les valeurs Z prudemment, par le haut.
+- **Découpe :** la lame est tranchante, risque de coupure au montage, au démontage et au réglage. Une mauvaise valeur Z peut enfoncer la lame dans le plateau. Toujours utiliser un support martyr et approcher Z par le haut. Les efforts latéraux sollicitent la tête : vitesse et accélération basses. Matériau fin uniquement.
+- **Deuxième buse / accessoires :** sur les imprimantes à plusieurs buses ou outils, rien ne doit frotter sur le papier ou le stylo.
+- **Buse et plateau restent froids.** Le G-code généré ne contient aucune commande de chauffe. Vérifie-le quand même dans le G-code et sur l'imprimante. Buse ou plateau chauds : risque de brûlure et d'incendie.
+- **Pièces en mouvement :** ne pas mettre les mains dans la zone de travail pendant le fonctionnement. Risque de pincement. Tenir cheveux, vêtements et bijoux à distance.
+- **Fixer solidement le porte-stylo** pour qu'il ne se détache pas pendant les mouvements. Il doit être adapté à l'imprimante et à la charge.
+- **Vitesse et accélération basses.** Des valeurs élevées causent vibrations, lignes de mauvaise qualité et usure. Choisir un profil de vitesse calme sur l'imprimante (Silencieux/Standard) : les profils plus rapides peuvent écraser les valeurs du G-code.
+- **Aucune garantie de fonctionnement ni de compatibilité.** Rien ne garantit que ton imprimante accepte les fichiers G-code bruts, qu'elle conserve sa position après le homing, ni que le procédé fonctionne avec ton firmware. Une mise à jour du firmware peut changer le comportement.
+- **Garantie :** utiliser une imprimante en dehors de son usage prévu peut affecter la garantie du fabricant. C'est à toi de le vérifier auprès du fabricant ou du revendeur.
+- **Contenus de tiers :** ne charge que des SVG sur lesquels tu as les droits nécessaires. Tu es responsable de ce que tu traces.
+- **Coupure de courant, bourrage, dysfonctionnement :** au moindre signe anormal (bruit, glissement, mouvement inattendu), arrêter immédiatement et éteindre l'imprimante.
+- **Tenir enfants et animaux** à l'écart de l'imprimante en fonctionnement.
+- **Le G-code généré doit être vérifié sous ta responsabilité avant le lancement.** La simulation dans l'aperçu ne remplace pas ce contrôle.
 
-Copyright (c) addicted2create
+---
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+## Avertissement (utilisation à tes risques)
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+1. **Aucune garantie.** Ce programme et tous les contenus associés (logiciel, guide, consignes) sont fournis gratuitement, « en l'état » (« as is »), sans aucune garantie expresse ou implicite, notamment d'exactitude, d'exhaustivité, d'absence d'erreur, d'adéquation à un usage particulier ou de disponibilité.
+2. **Utilisation à tes risques.** L'utilisation du programme (dessin et découpe), la génération, le transfert et l'exécution de G-code ainsi que toute modification ou utilisation détournée d'une imprimante 3D se font entièrement à tes risques. Tu es seul responsable de la vérification du G-code, de l'utilisation sûre de ton imprimante et de toutes les précautions de sécurité.
+3. **Limitation de responsabilité.** Dans la mesure permise par la loi, la responsabilité des auteurs est exclue pour tout dommage résultant de l'utilisation ou de l'impossibilité d'utiliser le programme ou le guide, notamment les dommages aux imprimantes, accessoires, porte-stylos, lames et porte-lames, pièces ou autres biens, la perte de données, les dommages indirects, le manque à gagner et la perte de garantie.
+4. **Limites légales.** Cette exclusion ne s'applique pas lorsque la loi impose une responsabilité, notamment en cas de faute intentionnelle ou lourde, d'atteinte à la vie, à l'intégrité physique ou à la santé, ou de responsabilité du fait des produits défectueux.
+5. **Pas de conseil.** Les consignes sont des recommandations générales d'expérience et de sécurité, pas un conseil professionnel. Elles ne remplacent ni le manuel et les consignes de sécurité du fabricant de l'imprimante, ni ta propre vigilance.
+6. **Aucun lien avec les fabricants.** Projet amateur, privé et non officiel. Il n'a aucun lien avec Bambu Lab, Creality ou Dagoma, qui ne le soutiennent ni ne le vérifient. « Bambu Lab », « X2D », « A1 mini », « Ender » et « DiscoEasy » sont des marques de leurs propriétaires respectifs, citées uniquement pour décrire la compatibilité.
+7. **Responsabilité des contenus.** Tu es responsable des SVG que tu charges et des dessins produits (droits d'auteur, droits des marques, etc.).
+8. **Divisibilité.** Si une disposition de cet avertissement est invalide en tout ou partie, les autres restent applicables.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+En utilisant le programme, tu acceptes ces conditions. Si tu ne les acceptes pas, ne l'utilise pas.
+
+La version originale allemande du README et de l'avertissement est disponible dans le [dépôt d'origine](https://github.com/addicted2create/Stiftplotter).
+
+---
+
+## Hébergement (Docker / Dockhand)
+
+L'appli est une page statique unique : aucun backend ni volume. Elle n'a pas non plus de donnée côté serveur.
+
+```bash
+docker compose up -d --build
+curl -s localhost:8590/healthz   # -> ok
+```
+
+- **Dockhand** : créer une *git stack* pointant sur ce dépôt (`compose.yaml` à la racine). Port publié : `STIFTPLOTTER_PORT` (8590 par défaut).
+- **Nginx Proxy Manager** : proxy host `plotter.giffard.ovh` → `http://192.168.1.190:8590`, certificat Let's Encrypt. L'HTTPS est aussi un prérequis pour un futur envoi direct via Web Serial.
+- Le conteneur tourne sans privilèges (`nginx-unprivileged`, `read_only`, `cap_drop: ALL`). La CSP n'autorise aucun appel réseau sortant (`connect-src 'none'`).
+
+---
+
+## Licence
+
+MIT – voir [LICENSE](LICENSE). Copyright (c) addicted2create. La version française conserve la licence et l'attribution d'origine.
