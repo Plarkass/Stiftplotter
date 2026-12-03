@@ -11,11 +11,11 @@ Tout se passe localement dans ton navigateur : aucun fichier n'est envoyé, aucu
 ## Nouveautés de la version FR
 
 - **Interface entièrement en français** : libellés, aides « ? », guides, dialogues, messages du chargeur SVG et commentaires du G-code (en ASCII, sans accents, pour ne gêner aucun firmware).
-- **Profils machine** : Bambu Lab X2D, Bambu Lab A1 mini, Creality Ender 5 (Marlin ou Klipper), Dagoma DiscoEasy 200, plus « Autre Marlin » et « Autre Klipper ». Un profil règle la taille du plateau et plafonne la vitesse Z. Il ajoute aussi les commandes propres au firmware :
+- **Profils machine** : Bambu Lab X2D (par défaut), Creality Ender 5 (Marlin ou Klipper), Dagoma DiscoEasy 200, plus « Autre Marlin » et « Autre Klipper ». Un profil règle la taille du plateau et plafonne la vitesse Z. Il ajoute aussi les commandes propres au firmware :
   - **Marlin** : la Partie 1 envoie `M84 S0`, sinon Marlin coupe les moteurs après environ 2 minutes d'inactivité et la position prise au homing est perdue avant la Partie 2. La Partie 2 remet ensuite `M84 S120`.
   - **Klipper** : même principe avec `SET_IDLE_TIMEOUT TIMEOUT=7200`, puis retour à 600 s.
   - **Bambu** : G-code identique à l'original.
-- **Bouton « Centrer la feuille sur le plateau »**, et recentrage automatique au changement de machine ou si un nouveau format de feuille déborde. Nouveau format carré 150 × 150 (adapté à l'A1 mini).
+- **Bouton « Centrer la feuille sur le plateau »**, et recentrage automatique au changement de machine ou si un nouveau format de feuille déborde. Nouveau format carré 150 × 150.
 - **G-code environ 20 % plus léger** : l'avance F n'est réécrite que lorsqu'elle change, les zéros inutiles sont supprimés et les mouvements nuls ignorés. Le tracé reste identique au micromètre près.
 - **Aperçu plus fluide** sur les gros motifs : tracé mis en cache (`Path2D`) et un seul rendu par image pendant le glisser-déposer.
 - **Reprise des réglages** de la version allemande s'ils existent sur la même adresse (clé `stiftplotter-x2d-settings-v1`). Les nouveaux réglages sont stockés sous `stiftplotter-fr-settings-v1`.
@@ -23,7 +23,7 @@ Tout se passe localement dans ton navigateur : aucun fichier n'est envoyé, aucu
 - **Moteur chargé sans `eval`** si la CSP l'interdit (repli par script inline) : la CSP nginx n'a donc pas besoin de `'unsafe-eval'`.
 - **Hébergement en artifact Claude** : là, la page ne peut pas télécharger de `.gcode` elle-même, donc les fichiers sont livrés dans un `.zip` (une seule confirmation). Partout ailleurs, téléchargement direct des `.gcode`.
 
-Dimensions des profils (valeurs de départ, **à vérifier sur ta machine**) : X2D 256 × 256, A1 mini 180 × 180, Ender 5 220 × 220, DiscoEasy 200 × 200.
+Dimensions des profils (valeurs de départ, **à vérifier sur ta machine**) : X2D 256 × 256 (par défaut, feuille A5 portrait centrée), Ender 5 220 × 220, DiscoEasy 200 × 200.
 
 ---
 
@@ -102,7 +102,7 @@ Le porte-lame est rigide et ne compense aucune différence de hauteur : ne coupe
 3. **Limitation de responsabilité.** Dans la mesure permise par la loi, la responsabilité des auteurs est exclue pour tout dommage résultant de l'utilisation ou de l'impossibilité d'utiliser le programme ou le guide, notamment les dommages aux imprimantes, accessoires, porte-stylos, lames et porte-lames, pièces ou autres biens, la perte de données, les dommages indirects, le manque à gagner et la perte de garantie.
 4. **Limites légales.** Cette exclusion ne s'applique pas lorsque la loi impose une responsabilité, notamment en cas de faute intentionnelle ou lourde, d'atteinte à la vie, à l'intégrité physique ou à la santé, ou de responsabilité du fait des produits défectueux.
 5. **Pas de conseil.** Les consignes sont des recommandations générales d'expérience et de sécurité, pas un conseil professionnel. Elles ne remplacent ni le manuel et les consignes de sécurité du fabricant de l'imprimante, ni ta propre vigilance.
-6. **Aucun lien avec les fabricants.** Projet amateur, privé et non officiel. Il n'a aucun lien avec Bambu Lab, Creality ou Dagoma, qui ne le soutiennent ni ne le vérifient. « Bambu Lab », « X2D », « A1 mini », « Ender » et « DiscoEasy » sont des marques de leurs propriétaires respectifs, citées uniquement pour décrire la compatibilité.
+6. **Aucun lien avec les fabricants.** Projet amateur, privé et non officiel. Il n'a aucun lien avec Bambu Lab, Creality ou Dagoma, qui ne le soutiennent ni ne le vérifient. « Bambu Lab », « X2D », « Ender » et « DiscoEasy » sont des marques de leurs propriétaires respectifs, citées uniquement pour décrire la compatibilité.
 7. **Responsabilité des contenus.** Tu es responsable des SVG que tu charges et des dessins produits (droits d'auteur, droits des marques, etc.).
 8. **Divisibilité.** Si une disposition de cet avertissement est invalide en tout ou partie, les autres restent applicables.
 
