@@ -20,6 +20,8 @@ Tout se passe localement dans ton navigateur : aucun fichier n'est envoyé, aucu
 - **Aperçu plus fluide** sur les gros motifs : tracé mis en cache (`Path2D`) et un seul rendu par image pendant le glisser-déposer.
 - **Reprise des réglages** de la version allemande s'ils existent sur la même adresse (clé `stiftplotter-x2d-settings-v1`). Les nouveaux réglages sont stockés sous `stiftplotter-fr-settings-v1`.
 - **Déploiement conteneur** (nginx sans privilèges, en lecture seule) prêt pour Dockhand et Nginx Proxy Manager.
+- **Moteur chargé sans `eval`** si la CSP l'interdit (repli par script inline) : la CSP nginx n'a donc pas besoin de `'unsafe-eval'`.
+- **Hébergement en artifact Claude** : là, la page ne peut pas télécharger de `.gcode` elle-même, donc les fichiers sont livrés dans un `.zip` (une seule confirmation). Partout ailleurs, téléchargement direct des `.gcode`.
 
 Dimensions des profils (valeurs de départ, **à vérifier sur ta machine**) : X2D 256 × 256, A1 mini 180 × 180, Ender 5 220 × 220, DiscoEasy 200 × 200.
 
